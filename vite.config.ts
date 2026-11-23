@@ -5,11 +5,12 @@ import path from 'path';
 import { defineConfig } from 'vite';
 
 export default defineConfig(() => {
+  const rootDir = import.meta.dirname;
   return {
-    root: path.resolve(__dirname, 'frontend'),
-    envDir: __dirname,
+    root: path.resolve(rootDir, 'frontend'),
+    envDir: rootDir,
     build: {
-      outDir: path.resolve(__dirname, 'dist'),
+      outDir: path.resolve(rootDir, 'dist'),
       emptyOutDir: true,
     },
     plugins: [
@@ -24,8 +25,8 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'frontend/src/assets');
+          const distDir = path.resolve(rootDir, 'dist');
+          const srcAssets = path.resolve(rootDir, 'frontend/src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, { recursive: true, force: true });
@@ -35,7 +36,7 @@ export default defineConfig(() => {
     ],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, 'frontend'),
+        '@': path.resolve(rootDir, 'frontend'),
       },
     },
     server: {
