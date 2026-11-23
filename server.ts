@@ -1,0 +1,50 @@
+import http from 'node:http';
+import path from 'node:path';
+import dotenv from 'dotenv';
+import express from 'express';
+import type { Request, Response } from 'express';
+import { createApiRouter } from './backend/server.ts';
+
+dotenv.config();
+
+const PORT = Number(process.env.PORT || 3000);
+
+async function startServer(): Promise<void> {
+  const app = express();
+  const httpServer = http.createServer(app);
+
+  // Mount the SwaraUPI Express backend API
+  app.use('/api', createApiRouter());
+
+  // Return JSON 404 for unknown API paths instead of falling through to SPA HTML
+  app.use('/api', (_req: Request, res: Response) => {
+    res.status(404).json({ error: 'API endpoint not found.' });
+  });
+
+  if (process.env.NODE_ENV === 'production') {
+    const distPath = path.resolve(process.cwd(), 'dist');
+    app.use(express.static(distPath));
+    app.get('*', (_req: Request, res: Response) => {
+      res.sendFile(path.join(distPath, 'index.html'));
+    });
+  } else {
+    const { createServer: createViteServer } = await import('vite');
+    const vite = await createViteServer({
+      server: {
+        middlewareMode: true,
+        hmr: process.env.DISABLE_HMR === 'true' ? false : { server: httpServer },
+      },
+      appType: 'spa',
+    });
+    app.use(vite.middlewares);
+  }
+
+  httpServer.listen(PORT, '0.0.0.0', () => {
+    console.log(`SwaraUPI server listening on http://localhost:${PORT}`);
+  });
+}
+
+startServer().catch((err) => {
+  console.error('Failed to start SwaraUPI server:', err);
+  process.exit(1);
+});
