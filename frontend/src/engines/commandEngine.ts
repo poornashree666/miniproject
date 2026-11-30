@@ -53,20 +53,106 @@ const DIRECT_PHRASE_VALUES: Array<[string, number]> = [
   // Kannada
   ['ಹತ್ತು ಸಾವಿರ', 10000],
   ['ಐದು ಸಾವಿರ', 5000],
+  ['ನಾಲ್ಕು ಸಾವಿರ', 4000],
+  ['ಮೂರು ಸಾವಿರ', 3000],
   ['ಎರಡು ಸಾವಿರದ ಐನೂರು', 2500],
   ['ಎರಡು ಸಾವಿರ', 2000],
   ['ಒಂದು ಸಾವಿರದ ಐನೂರು', 1500],
+  ['ಒಂದೂವರೆ ಸಾವಿರ', 1500],
   ['ಒಂದು ಸಾವಿರ', 1000],
   ['ಸಾವಿರ', 1000],
+  ['ಒಂಬತ್ತು ನೂರು', 900],
+  ['ಎಂಟು ನೂರು', 800],
+  ['ಏಳು ನೂರು', 700],
+  ['ಆರು ನೂರು', 600],
+  ['ಐದು ನೂರು', 500],
   ['ಐನೂರು', 500],
+  ['ನಾಲ್ಕು ನೂರು', 400],
+  ['ನಾನೂರು', 400],
+  ['ಮೂರು ನೂರು', 300],
+  ['ಮುನ್ನೂರು', 300],
+  ['ಇನ್ನೂರ ಐವತ್ತು', 250],
   ['ಇನ್ನೂರು', 200],
+  ['ನೂರಾ ಐವತ್ತು', 150],
+  ['ನೂರ ಐವತ್ತು', 150],
   ['ನೂರು', 100],
+  ['ತೊಂಬತ್ತು', 90],
+  ['ಎಂಬತ್ತು', 80],
+  ['ಎಪ್ಪತ್ತು', 70],
+  ['ಅರವತ್ತು', 60],
+  ['ಐವತ್ತು', 50],
+  ['ನಲವತ್ತು', 40],
+  ['ಮೂವತ್ತು', 30],
+  ['ಇಪ್ಪತ್ತು', 20],
+  ['ಹತ್ತು', 10],
   ['aidu saavira', 5000],
+  ['aidu savira', 5000],
   ['eradu saavira', 2000],
+  ['eradu savira', 2000],
   ['ondu saavira', 1000],
+  ['ondu savira', 1000],
   ['saavira', 1000],
+  ['savira', 1000],
+  ['savir', 1000],
+  ['saavir', 1000],
+  ['sawira', 1000],
+  ['savera', 1000],
+  ['ombattu nooru', 900],
+  ['ombainooru', 900],
+  ['ombai nooru', 900],
+  ['entu nooru', 800],
+  ['yentu nooru', 800],
+  ['entnooru', 800],
+  ['elu nooru', 700],
+  ['yelu nooru', 700],
+  ['elnooru', 700],
+  ['aaru nooru', 600],
+  ['aru nooru', 600],
+  ['aarnooru', 600],
+  ['arnooru', 600],
+  ['aidu nooru', 500],
+  ['aidu noor', 500],
   ['ainooru', 500],
+  ['ainoor', 500],
+  ['ainuru', 500],
+  ['aynoru', 500],
+  ['aynooru', 500],
+  ['ainon', 500],
+  ['aino', 500],
+  ['ainoo', 500],
+  ['i noor', 500],
+  ['eye noor', 500],
+  ['naanooru', 400],
+  ['naanoor', 400],
+  ['nanooru', 400],
+  ['nanoor', 400],
+  ['nanuru', 400],
+  ['munnooru', 300],
+  ['munnoor', 300],
+  ['munooru', 300],
+  ['munoor', 300],
+  ['munnuru', 300],
+  ['innooru', 200],
+  ['innoor', 200],
+  ['inooru', 200],
+  ['inoor', 200],
+  ['innuru', 200],
   ['nooru', 100],
+  ['noora', 100],
+  ['noor', 100],
+  ['nuru', 100],
+  ['mooru saavira', 3000],
+  ['mooru savira', 3000],
+  ['naalku saavira', 4000],
+  ['naalku savira', 4000],
+  ['aivattu', 50],
+  ['aivathu', 50],
+  ['ivattu', 50],
+  ['ivathu', 50],
+  ['ippattu', 20],
+  ['ippathu', 20],
+  ['hattu', 10],
+  ['hatthu', 10],
   // Hindi & Marathi
   ['दस हजार', 10000],
   ['पांच हजार', 5000],
@@ -85,12 +171,26 @@ const DIRECT_PHRASE_VALUES: Array<[string, number]> = [
   ['हज़ार', 1000],
   ['सौ', 100],
   ['शंभर', 100],
+  ['das hazar', 10000],
   ['panch hazar', 5000],
+  ['paanch hazar', 5000],
+  ['char hazar', 4000],
+  ['teen hazar', 3000],
   ['do hazar', 2000],
   ['ek hazar', 1000],
   ['hazar', 1000],
   ['panch sau', 500],
   ['paanch sau', 500],
+  ['pachshe', 500],
+  ['char sau', 400],
+  ['teen sau', 300],
+  ['do sau', 200],
+  ['donshe', 200],
+  ['ek sau', 100],
+  ['shambhar', 100],
+  ['pachas', 50],
+  ['bees', 20],
+  ['sau', 100],
   // Tamil
   ['ஐயாயிரம்', 5000],
   ['இரண்டாயிரம்', 2000],
@@ -98,6 +198,11 @@ const DIRECT_PHRASE_VALUES: Array<[string, number]> = [
   ['ஐந்நூறு', 500],
   ['இருநூறு', 200],
   ['நூறு', 100],
+  ['aiyayiram', 5000],
+  ['irandayiram', 2000],
+  ['aayiram', 1000],
+  ['ayiram', 1000],
+  ['irunooru', 200],
   // Telugu
   ['ఐదు వేలు', 5000],
   ['రెండు వేలు', 2000],
@@ -107,6 +212,12 @@ const DIRECT_PHRASE_VALUES: Array<[string, number]> = [
   ['రెండువందలు', 200],
   ['వంద', 100],
   ['నూరు', 100],
+  ['aidu velu', 5000],
+  ['rendu velu', 2000],
+  ['veyyi', 1000],
+  ['aidu vandalu', 500],
+  ['rendu vandalu', 200],
+  ['vanda', 100],
   // Malayalam
   ['അയ്യായിരം', 5000],
   ['രണ്ടായിരം', 2000],
@@ -114,6 +225,8 @@ const DIRECT_PHRASE_VALUES: Array<[string, number]> = [
   ['അഞ്ഞൂറ്', 500],
   ['ഇരുന്നൂറ്', 200],
   ['നൂറ്', 100],
+  ['irunnooru', 200],
+  ['anjooru', 500],
   // Bengali
   ['পাঁচ হাজার', 5000],
   ['দুই হাজার', 2000],
@@ -121,6 +234,13 @@ const DIRECT_PHRASE_VALUES: Array<[string, number]> = [
   ['পাঁচশ', 500],
   ['দুই শত', 200],
   ['একশ', 100],
+  ['panch hajar', 5000],
+  ['dui hajar', 2000],
+  ['ek hajar', 1000],
+  ['hajar', 1000],
+  ['panchsho', 500],
+  ['duisho', 200],
+  ['eksho', 100],
 ];
 
 const ENGLISH_UNITS: Record<string, number> = {
@@ -202,6 +322,7 @@ function parseCompoundEnglishNumber(text: string): number | null {
 
 export function extractAmount(rawText: string): number | null {
   const normalized = normalizeDigits(rawText).replace(/,/g, '').toLowerCase();
+  const canonicalEn = buildCanonicalEnglishText(rawText);
 
   // 1. Handle compact shorthand like "2k", "1.5k", "5k"
   const kMatch = normalized.match(/\b(\d+(?:\.\d{1,2})?)\s*k\b/);
@@ -212,8 +333,10 @@ export function extractAmount(rawText: string): number | null {
     }
   }
 
-  // 2. Handle hybrid digit + multiplier e.g. "2 thousand 500" or "2 thousand"
-  const hybridMatch = normalized.match(/\b(\d{1,2})\s+thousand(?:\s+(?:and\s+)?(\d{1,3}))?\b/);
+  // 2. Handle hybrid digit + multiplier e.g. "2 thousand 500", "2 hazar", "2 saavira"
+  const hybridMatch = (canonicalEn || normalized).match(
+    /\b(\d{1,2})\s+(?:thousand|hazar|hajar|saavira|savira|ayiram|aayiram|velu)(?:\s+(?:and\s+)?(\d{1,3}))?\b/
+  );
   if (hybridMatch) {
     const base = Number(hybridMatch[1]) * 1000 + (hybridMatch[2] ? Number(hybridMatch[2]) : 0);
     if (Number.isFinite(base) && base > 0 && base <= 100000) {
@@ -236,9 +359,21 @@ export function extractAmount(rawText: string): number | null {
     return compoundEn;
   }
 
-  // 5. Multilingual number phrases sorted longest-first
+  // 5. Indic-transcribed English number words (e.g. "ಫೈವ್ ಹಂಡ್ರೆಡ್", "फाइव हंड्रेड", "பைவ் ஹண்ட்ரட்")
+  if (canonicalEn) {
+    const compoundCanonical = parseCompoundEnglishNumber(canonicalEn);
+    if (compoundCanonical !== null) {
+      return compoundCanonical;
+    }
+  }
+
+  // 6. Multilingual number phrases sorted longest-first (native script + cross-script transliterated)
+  const paddedCanonical = canonicalEn ? ` ${canonicalEn} ` : '';
   for (const [phrase, value] of DIRECT_PHRASE_VALUES) {
     if (normalized.includes(phrase)) {
+      return value;
+    }
+    if (paddedCanonical && /^[a-z0-9\s]+$/.test(phrase) && paddedCanonical.includes(` ${phrase} `)) {
       return value;
     }
   }
@@ -276,9 +411,12 @@ const BRAHMIC_INDEPENDENT_VOWELS: Record<number, string> = {
   0x08: 'i',
   0x09: 'u',
   0x0a: 'u',
+  0x0b: 'ri',
+  0x0d: 'e',
   0x0e: 'e',
   0x0f: 'e',
   0x10: 'ai',
+  0x11: 'o',
   0x12: 'o',
   0x13: 'o',
   0x14: 'au',
@@ -321,6 +459,15 @@ const BRAHMIC_CONSONANTS: Record<number, string> = {
   0x37: 'sh',
   0x38: 's',
   0x39: 'h',
+  // Precomposed nukta / regional consonants (Hindi फ़/ज़/क़, Bengali ড়/য়)
+  0x58: 'k',
+  0x59: 'kh',
+  0x5a: 'g',
+  0x5b: 'z',
+  0x5c: 'd',
+  0x5d: 'dh',
+  0x5e: 'f',
+  0x5f: 'y',
 };
 const BRAHMIC_MATRAS: Record<number, string> = {
   0x3e: 'a',
@@ -328,12 +475,27 @@ const BRAHMIC_MATRAS: Record<number, string> = {
   0x40: 'i',
   0x41: 'u',
   0x42: 'u',
+  0x43: 'ri',
+  0x45: 'e',
   0x46: 'e',
   0x47: 'e',
   0x48: 'ai',
+  0x49: 'o',
   0x4a: 'o',
   0x4b: 'o',
   0x4c: 'au',
+};
+const BRAHMIC_SPECIAL_CODA: Record<number, string> = {
+  0x01: 'n', // Chandrabindu
+  0x02: 'n', // Anusvara
+  0x03: 'h', // Visarga
+  0x4e: 't', // Bengali Khanda-Ta
+  0x7a: 'n', // Malayalam chillu nn
+  0x7b: 'n', // Malayalam chillu n
+  0x7c: 'r', // Malayalam chillu r
+  0x7d: 'l', // Malayalam chillu l
+  0x7e: 'l', // Malayalam chillu ll
+  0x7f: 'k', // Malayalam chillu k
 };
 
 function transliterateBrahmicToLatin(input: string): string {
@@ -349,28 +511,52 @@ function transliterateBrahmicToLatin(input: string): string {
     }
 
     const offset = code - base;
+    // Tamil Aytham + pa (ஃப -> f)
+    if (base === 0x0b80 && offset === 0x03 && i + 1 < input.length && input.charCodeAt(i + 1) === base + 0x2a) {
+      out += 'f';
+      const afterCode = i + 2 < input.length ? input.charCodeAt(i + 2) : 0;
+      const afterOffset = afterCode >= base && afterCode < base + 0x80 ? afterCode - base : -1;
+      if (afterOffset === 0x4d) {
+        i += 3;
+      } else if (afterOffset in BRAHMIC_MATRAS) {
+        out += BRAHMIC_MATRAS[afterOffset];
+        i += 3;
+      } else {
+        out += 'a';
+        i += 2;
+      }
+      continue;
+    }
+
     if (offset in BRAHMIC_INDEPENDENT_VOWELS) {
       out += BRAHMIC_INDEPENDENT_VOWELS[offset];
       i += 1;
     } else if (offset in BRAHMIC_CONSONANTS) {
-      out += BRAHMIC_CONSONANTS[offset];
-      const nextCode = i + 1 < input.length ? input.charCodeAt(i + 1) : 0;
-      const nextOffset = nextCode >= base && nextCode < base + 0x80 ? nextCode - base : -1;
-      if (nextOffset === 0x4d) {
+      let cons = BRAHMIC_CONSONANTS[offset];
+      let stepBase = 1;
+      const nextCode1 = i + 1 < input.length ? input.charCodeAt(i + 1) : 0;
+      const nextOffset1 = nextCode1 >= base && nextCode1 < base + 0x80 ? nextCode1 - base : -1;
+      // Handle Nukta (0x3C) after consonant (e.g. फ + ़ -> f, ज + ़ -> z)
+      if (nextOffset1 === 0x3c) {
+        if (offset === 0x2b) cons = 'f';
+        else if (offset === 0x1c) cons = 'z';
+        stepBase = 2;
+      }
+      out += cons;
+      const matraCode = i + stepBase < input.length ? input.charCodeAt(i + stepBase) : 0;
+      const matraOffset = matraCode >= base && matraCode < base + 0x80 ? matraCode - base : -1;
+      if (matraOffset === 0x4d) {
         // Virama suppresses inherent vowel
-        i += 2;
-      } else if (nextOffset in BRAHMIC_MATRAS) {
-        out += BRAHMIC_MATRAS[nextOffset];
-        i += 2;
+        i += stepBase + 1;
+      } else if (matraOffset in BRAHMIC_MATRAS) {
+        out += BRAHMIC_MATRAS[matraOffset];
+        i += stepBase + 1;
       } else {
         out += 'a';
-        i += 1;
+        i += stepBase;
       }
-    } else if (offset === 0x02) {
-      out += 'n';
-      i += 1;
-    } else if (offset === 0x03) {
-      out += 'h';
+    } else if (offset in BRAHMIC_SPECIAL_CODA) {
+      out += BRAHMIC_SPECIAL_CODA[offset];
       i += 1;
     } else if (offset in BRAHMIC_MATRAS) {
       out += BRAHMIC_MATRAS[offset];
@@ -380,6 +566,285 @@ function transliterateBrahmicToLatin(input: string): string {
     }
   }
   return out;
+}
+
+// Phonetic dictionary mapping Indic-transcribed English words back to standard English tokens
+const PHONETIC_EN_TOKEN_MAP: Record<string, string> = {
+  // Confirmation / Cancellation / Utility
+  yes: 'yes',
+  yas: 'yes',
+  yess: 'yes',
+  kanpharm: 'confirm',
+  kanpherm: 'confirm',
+  kanfarm: 'confirm',
+  kanferm: 'confirm',
+  kanfirm: 'confirm',
+  kanfrm: 'confirm',
+  kampharm: 'confirm',
+  konpharm: 'confirm',
+  konfirm: 'confirm',
+  kanfem: 'confirm',
+  kanphem: 'confirm',
+  kanphen: 'confirm',
+  kanfen: 'confirm',
+  oke: 'ok',
+  ok: 'ok',
+  okke: 'ok',
+  prosid: 'proceed',
+  proseed: 'proceed',
+  kyansal: 'cancel',
+  kyansel: 'cancel',
+  kansal: 'cancel',
+  kansel: 'cancel',
+  kensal: 'cancel',
+  kainsal: 'cancel',
+  kaensal: 'cancel',
+  kyansil: 'cancel',
+  kenchal: 'cancel',
+  stap: 'stop',
+  stop: 'stop',
+  abart: 'abort',
+  no: 'no',
+  ripit: 'repeat',
+  ripiit: 'repeat',
+  ripeat: 'repeat',
+  agen: 'again',
+  again: 'again',
+  help: 'help',
+  halp: 'help',
+  gaid: 'guide',
+  // Navigation & Balance & History
+  byalens: 'balance',
+  balens: 'balance',
+  balans: 'balance',
+  byalans: 'balance',
+  bailens: 'balance',
+  pelans: 'balance',
+  chek: 'check',
+  chekk: 'check',
+  akaunt: 'account',
+  akount: 'account',
+  ekount: 'account',
+  mani: 'money',
+  sho: 'show',
+  vyu: 'view',
+  histari: 'history',
+  histri: 'history',
+  histori: 'history',
+  transakshan: 'transaction',
+  transakshans: 'transactions',
+  tranzakshan: 'transaction',
+  tranzakshans: 'transactions',
+  pasbuk: 'passbook',
+  paasbuk: 'passbook',
+  risent: 'recent',
+  reesent: 'recent',
+  stetment: 'statement',
+  kantakt: 'contacts',
+  kantakts: 'contacts',
+  kantyakt: 'contacts',
+  kantyaks: 'contacts',
+  kantyakts: 'contacts',
+  kontakt: 'contacts',
+  kontakts: 'contacts',
+  kontyakt: 'contacts',
+  kontyakts: 'contacts',
+  kontaikt: 'contacts',
+  kontaikts: 'contacts',
+  kantaikt: 'contacts',
+  kantaikts: 'contacts',
+  opan: 'open',
+  open: 'open',
+  seting: 'settings',
+  setings: 'settings',
+  setingas: 'settings',
+  lyangvej: 'language',
+  langvej: 'language',
+  praivasi: 'privacy',
+  // Bills
+  bil: 'bill',
+  bill: 'bill',
+  pil: 'bill',
+  elektrisiti: 'electricity',
+  ilektrisiti: 'electricity',
+  alektrisiti: 'electricity',
+  pavar: 'power',
+  karent: 'current',
+  vatar: 'water',
+  vaatar: 'water',
+  mobail: 'mobile',
+  phon: 'phone',
+  richarj: 'recharge',
+  reecharj: 'recharge',
+  pharmasi: 'pharmacy',
+  farmasi: 'pharmacy',
+  medisin: 'medicine',
+  mediseen: 'medicine',
+  // Send & Currency & Fillers
+  send: 'send',
+  sent: 'send',
+  chent: 'send',
+  pe: 'pay',
+  pey: 'pay',
+  transphar: 'transfer',
+  transfar: 'transfer',
+  giv: 'give',
+  rupis: 'rupees',
+  rupiis: 'rupees',
+  rupai: 'rupees',
+  rupi: 'rupee',
+  rupayi: 'rupees',
+  rupay: 'rupees',
+  plis: 'please',
+  pliis: 'please',
+  onli: 'only',
+  mai: 'my',
+  nau: 'now',
+  phram: 'from',
+  fram: 'from',
+  khadesi: 'kaluhisi',
+  kadesi: 'kaluhisi',
+  kadisi: 'kaluhisi',
+  kalesi: 'kaluhisi',
+  kalasi: 'kaluhisi',
+  kalsi: 'kaluhisi',
+  kalhisi: 'kaluhisi',
+  galisi: 'kaluhisi',
+  ainon: 'ainooru',
+  aino: 'ainooru',
+  ainoo: 'ainooru',
+  ainoor: 'ainooru',
+  ainuru: 'ainooru',
+  aynoru: 'ainooru',
+  aynooru: 'ainooru',
+  // English numbers in Indic script
+  jiro: 'zero',
+  ziro: 'zero',
+  van: 'one',
+  tri: 'three',
+  thri: 'three',
+  phaiv: 'five',
+  faiv: 'five',
+  paiv: 'five',
+  siks: 'six',
+  sevan: 'seven',
+  et: 'eight',
+  eit: 'eight',
+  nain: 'nine',
+  ten: 'ten',
+  ilevan: 'eleven',
+  tvelv: 'twelve',
+  thartin: 'thirteen',
+  phortin: 'fourteen',
+  fortin: 'fourteen',
+  phiphtin: 'fifteen',
+  fiftin: 'fifteen',
+  sikstin: 'sixteen',
+  sevantin: 'seventeen',
+  etin: 'eighteen',
+  eitin: 'eighteen',
+  naintin: 'nineteen',
+  tventi: 'twenty',
+  tharti: 'thirty',
+  tarti: 'thirty',
+  phorti: 'forty',
+  forti: 'forty',
+  phiphti: 'fifty',
+  fifti: 'fifty',
+  siksti: 'sixty',
+  sevanti: 'seventy',
+  eti: 'eighty',
+  eiti: 'eighty',
+  nainti: 'ninety',
+  handred: 'hundred',
+  handrad: 'hundred',
+  handrat: 'hundred',
+  hendred: 'hundred',
+  hantrat: 'hundred',
+  hantret: 'hundred',
+  hantred: 'hundred',
+  thausand: 'thousand',
+  thauzand: 'thousand',
+  tausand: 'thousand',
+  tausant: 'thousand',
+  thousend: 'thousand',
+  lak: 'lakh',
+  lakh: 'lakh',
+};
+
+const MULTIPLIER_OR_CURRENCY_TOKENS = new Set([
+  'hundred',
+  'thousand',
+  'lakh',
+  'rupees',
+  'rupee',
+  'fifty',
+  'forty',
+  'thirty',
+  'twenty',
+]);
+
+function mapSinglePhoneticToken(tok: string): string {
+  if (tok in PHONETIC_EN_TOKEN_MAP) return PHONETIC_EN_TOKEN_MAP[tok];
+  // Handle optional Indic schwa trailing 'a' (e.g. phaaiva -> phaaiv, rupisa -> rupis)
+  if (tok.length >= 4 && tok.endsWith('a')) {
+    const trimmed = tok.slice(0, -1);
+    if (trimmed in PHONETIC_EN_TOKEN_MAP) return PHONETIC_EN_TOKEN_MAP[trimmed];
+  }
+  return tok;
+}
+
+function canonicalizeTransliteratedTokens(rawTokens: string[]): string[] {
+  const firstPass = rawTokens.map((t) => mapSinglePhoneticToken(t));
+  return firstPass.map((tok, idx) => {
+    const next = idx + 1 < firstPass.length ? firstPass[idx + 1] : '';
+    const prev = idx > 0 ? firstPass[idx - 1] : '';
+    if (tok === 'tu' || tok === 'too') {
+      if (
+        MULTIPLIER_OR_CURRENCY_TOKENS.has(next) ||
+        prev === 'send' ||
+        prev === 'pay' ||
+        prev === 'transfer'
+      ) {
+        return MULTIPLIER_OR_CURRENCY_TOKENS.has(next) ? 'two' : 'to';
+      }
+      return 'to';
+    }
+    if (tok === 'on' && (next === 'hundred' || next === 'thousand' || next === 'lakh')) {
+      return 'one';
+    }
+    if (tok === 'phor' || tok === 'for') {
+      return MULTIPLIER_OR_CURRENCY_TOKENS.has(next) ? 'four' : 'for';
+    }
+    if (tok === 'phar' || tok === 'far') {
+      return 'for';
+    }
+    if (tok === 'khade' && next === 'si') {
+      return 'kaluhisi';
+    }
+    if (tok === 'si' && prev === 'khade') {
+      return 'kaluhisi';
+    }
+    if (tok === 'kalu' && (next === 'si' || next === 'hisi')) {
+      return 'kaluhisi';
+    }
+    if ((tok === 'si' || tok === 'hisi') && prev === 'kalu') {
+      return 'kaluhisi';
+    }
+    return tok;
+  });
+}
+
+function buildCanonicalEnglishText(rawText: string): string {
+  const digitsFixed = normalizeDigits(rawText).replace(/\u200c|\u200d/g, '');
+  // Only run Indic transliteration work when Brahmic characters exist (or mixed)
+  const latinized = transliterateBrahmicToLatin(digitsFixed).toLowerCase();
+  const tokens = latinized
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean);
+  if (tokens.length === 0) return '';
+  return canonicalizeTransliteratedTokens(tokens).join(' ');
 }
 
 function levenshtein(a: string, b: string): number {
@@ -441,33 +906,84 @@ const STOP_WORDS = new Set([
   'rupiya',
   'rupai',
   'rupayi',
+  'rupayigalannu',
+  'rupayiyannu',
+  'rupayige',
+  'rupayon',
   'rupayalu',
-  'rupa',
   'rupay',
   'taka',
   'paise',
+  'paiso',
+  'hanavannu',
+  'duddannu',
+  'dayavittu',
+  'kripya',
+  'maatra',
+  'ashte',
+  'eega',
+  'sirf',
   'kaluhisi',
   'kaluhisu',
   'kalisi',
+  'kalisu',
+  'khadesi',
+  'kadesi',
+  'kadisi',
+  'kalesi',
+  'kalasi',
+  'kalsi',
+  'kalhisi',
+  'galisi',
   'pavatisi',
   'kodi',
   'kodu',
+  'haaki',
+  'haku',
   'maadi',
+  'maadu',
+  'madu',
+  'duddu',
+  'hana',
   'bhejo',
+  'bejo',
   'bhejen',
+  'bejen',
   'bhejiye',
+  'bejiye',
+  'karo',
+  'kariye',
+  'karen',
+  'dedo',
+  'dijiye',
+  'chahiye',
   'pathava',
   'pathao',
   'dao',
   'anuppu',
   'anuppungal',
+  'pannu',
+  'pannunga',
   'pampu',
   'pampandi',
   'pampinchu',
+  'chey',
+  'cheyyi',
   'ayakkuka',
   'ayaku',
   'avarige',
   'avare',
+  'ge',
+  'nige',
+  'rige',
+  'ko',
+  'ke',
+  'ki',
+  'ku',
+  'kku',
+  'ka',
+  'la',
+  'gariki',
   'nanna',
   'nimage',
   'namage',
@@ -481,6 +997,19 @@ const STOP_WORDS = new Set([
   'ente',
   'majhe',
   'amar',
+  'panam',
+  'dabbu',
+  'paisa',
+  'batao',
+  'batavo',
+  'dikhao',
+  'dikhavo',
+  'torisu',
+  'torisi',
+  'eshtu',
+  'kitna',
+  'kitne',
+  'hai',
   // Number words (English + transliterated Indic)
   'hundred',
   'thousand',
@@ -507,34 +1036,147 @@ const STOP_WORDS = new Set([
   'eradu',
   'mooru',
   'nalku',
+  'naalku',
   'aidu',
+  'hattu',
+  'hatthu',
+  'ippattu',
+  'ippathu',
+  'aivattu',
+  'aivathu',
+  'ivattu',
+  'ivathu',
   'nooru',
+  'noor',
+  'nuru',
+  'innooru',
+  'innoor',
+  'inooru',
+  'munnooru',
+  'munnoor',
+  'munooru',
+  'naanooru',
+  'naanoor',
+  'nanooru',
   'ainooru',
+  'ainoor',
+  'ainuru',
+  'aynoru',
+  'aynooru',
+  'ainon',
+  'aino',
+  'ainoo',
+  'aarnooru',
+  'arnooru',
+  'elnooru',
+  'entnooru',
+  'ombainooru',
   'saavira',
+  'savira',
+  'savir',
+  'sawira',
+  'ek',
+  'do',
+  'teen',
+  'char',
   'panch',
   'paanch',
+  'pachas',
+  'bees',
+  'das',
   'hazar',
+  'hajar',
   'sau',
+  'aayiram',
+  'ayiram',
+  'vanda',
+  'vandalu',
+  'veyyi',
+  'velu',
+  'eksho',
+  'duisho',
+  'panchsho',
 ]);
 
 const INDIC_STOP_WORDS = new Set([
   'ರೂಪಾಯಿ',
   'ರೂಪಾಯಿಗಳು',
+  'ರೂಪಾಯಿಗಳನ್ನು',
+  'ರೂಪಾಯಿಗಳಿಗೆ',
+  'ರೂಪಾಯಿಯನ್ನು',
+  'ರೂಪಾಯಿಗೆ',
+  'ರೂಪಾಯಿಯ',
+  'ರುಪಾಯಿ',
+  'ರುಪಾಯಿಗಳು',
+  'ರುಪಾಯಿಗಳನ್ನು',
+  'ರುಪಾಯಿಯನ್ನು',
   'ಕಳುಹಿಸಿ',
   'ಕಳುಹಿಸು',
+  'ಕಳಿಸಿ',
+  'ಕಳಿಸು',
   'ಪಾವತಿಸಿ',
+  'ಪಾವತಿಸು',
   'ಕೊಡಿ',
+  'ಕೊಡು',
+  'ಹಾಕಿ',
+  'ಹಾಕು',
   'ಮಾಡಿ',
+  'ಮಾಡು',
   'ಅವರಿಗೆ',
+  'ಅವರನ್ನು',
   'ನನ್ನ',
   'ನಿಮಗೆ',
   'ನಮಗೆ',
   'ಹಣ',
+  'ಹಣವನ್ನು',
+  'ಹಣಕ್ಕೆ',
+  'ದುಡ್ಡು',
+  'ದುಡ್ಡನ್ನು',
+  'ದುಡ್ಡಿಗೆ',
+  'ಪೈಸೆ',
+  'ಪೈಸೆಯನ್ನು',
+  'ದಯವಿಟ್ಟು',
+  'ಮಾತ್ರ',
+  'ಅಷ್ಟೇ',
+  'ಈಗ',
+  'ಬೇಗ',
+  'ಖಾತೆ',
+  'ಖಾತೆಗೆ',
   'ಬ್ಯಾಲೆನ್ಸ್',
+  'ಒಂದು',
+  'ಎರಡು',
+  'ಮೂರು',
+  'ನಾಲ್ಕು',
+  'ಐದು',
+  'ಆರು',
+  'ಏಳು',
+  'ಎಂಟು',
+  'ಒಂಬತ್ತು',
+  'ಹತ್ತು',
+  'ಇಪ್ಪತ್ತು',
+  'ಮೂವತ್ತು',
+  'ನಲವತ್ತು',
+  'ಐವತ್ತು',
+  'ನೂರು',
+  'ನೂರಾ',
+  'ನೂರ',
+  'ಇನ್ನೂರು',
+  'ಮುನ್ನೂರು',
+  'ನಾನೂರು',
+  'ಐನೂರು',
+  'ಸಾವಿರ',
   'रुपये',
   'रुपया',
   'रुपए',
+  'रुपयों',
+  'रुपयो',
+  'रुपयांना',
   'पैसे',
+  'पैसों',
+  'पैसा',
+  'कृपया',
+  'सिर्फ',
+  'अभी',
   'भेजें',
   'भेजो',
   'भेजिए',
@@ -547,29 +1189,64 @@ const INDIC_STOP_WORDS = new Set([
   'पाठवा',
   'माझे',
   'ரூபாய்',
+  'ரூபாயை',
+  'ரூபாய்க்கு',
   'அனுப்பு',
   'அனுப்புங்கள்',
   'பணம்',
+  'பணத்தை',
+  'தயவுசெய்து',
+  'மட்டும்',
   'రూపాయలు',
+  'రూపాయలను',
+  'రూపాయి',
+  'రూపాయిని',
   'పంపు',
   'పంపండి',
   'చెల్లించు',
   'డబ్బు',
+  'డబ్బులు',
+  'డబ్బును',
+  'దయచేసి',
+  'మాత్రమే',
   'രൂപ',
+  'രൂപയെ',
   'അയക്കുക',
   'അയക്കൂ',
   'പണം',
+  'പണത്തെ',
+  'ദയവായി',
+  'മാത്രം',
   'টাকা',
+  'টাকাটা',
+  'টাকাগুলো',
   'পাঠান',
   'দাও',
+  'দয়া',
+  'শুধু',
 ]);
 
 const INDIC_CASE_SUFFIXES = [
+  'ಅವರನ್ನು',
+  'ಯವರನ್ನು',
   'ಅವರಿಗೆ',
   'ಯವರಿಗೆ',
+  'ಅವರು',
+  'ರವರು',
+  'ಯವರು',
+  'ಅವರ',
+  'ಯವರ',
+  'ಗಳನ್ನು',
+  'ಯನ್ನು',
+  'ವನ್ನು',
+  'ನನ್ನು',
+  'ರನ್ನು',
+  'ಗಳಿಗೆ',
   'ನಿಗೆ',
   'ರಿಗೆ',
   'ಕ್ಕೆ',
+  'ನ್ನು',
+  'ನ್ನ',
   'ಗೆ',
   'गారికి',
   'గారికి',
@@ -579,6 +1256,7 @@ const INDIC_CASE_SUFFIXES = [
   'ിന്',
   'ന്',
   'ला',
+  'ना',
   'को',
   'के',
   'की',
@@ -658,11 +1336,86 @@ function tokenizeNormalizedWords(rawText: string): {
   return { words, stemmed };
 }
 
+const HONORIFIC_WORDS = new Set(['mr', 'mrs', 'ms', 'miss', 'dr', 'shri', 'sri', 'smt', 'prof']);
+const GENERIC_SURNAME_OR_ORG_TOKENS = new Set([
+  'rao',
+  'sharma',
+  'kumar',
+  'kumari',
+  'verma',
+  'patel',
+  'reddy',
+  'nair',
+  'iyer',
+  'singh',
+  'gupta',
+  'joshi',
+  'bhat',
+  'shetty',
+  'gowda',
+  'clinic',
+  'booth',
+  'board',
+  'electricity',
+  'water',
+  'milk',
+  'dairy',
+  'grocery',
+  'dr',
+  'mr',
+  'mrs',
+  'ms',
+  'shri',
+  'sri',
+  'smt',
+]);
+
+function getContactComparisonTokens(contact: TrustedContact): string[] {
+  const rawTokens = [
+    ...normalizeForMatch(contact.name).split(/[\s,.;!?'"()₹/:-]+/),
+    ...(contact.aliases ?? []).flatMap((a) =>
+      normalizeForMatch(a).split(/[\s,.;!?'"()₹/:-]+/)
+    ),
+  ].filter(Boolean);
+
+  const latinTokens = rawTokens
+    .map((t) => transliterateBrahmicToLatin(t).toLowerCase().replace(/[^a-z]/g, ''))
+    .filter((t) => t.length >= 2);
+
+  return Array.from(new Set([...rawTokens, ...latinTokens]));
+}
+
+function hasConflictingNamePart(spokenPhrase: string | null, contact: TrustedContact): boolean {
+  if (!spokenPhrase) return false;
+  const spokenParts = spokenPhrase
+    .split(/[\s,.;!?'"()₹/:-]+/)
+    .map((p) => stripIndicCaseSuffix(normalizeForMatch(p)))
+    .filter((p) => {
+      if (p.length < 2) return false;
+      const latin = transliterateBrahmicToLatin(p).toLowerCase().replace(/[^a-z]/g, '');
+      return !HONORIFIC_WORDS.has(latin) && !RELATION_ALIASES.has(p) && !RELATION_ALIASES.has(latin);
+    });
+
+  if (spokenParts.length < 2) return false;
+
+  const contactTokens = getContactComparisonTokens(contact);
+  return spokenParts.some((sp) => {
+    const spLatin = transliterateBrahmicToLatin(sp).toLowerCase().replace(/[^a-z]/g, '');
+    const spSkel = spLatin ? phoneticSkeleton(spLatin) : '';
+    return !contactTokens.some((ct) => {
+      if (ct === sp || (spLatin && ct === spLatin)) return true;
+      if (spSkel && /^[a-z]+$/.test(ct) && phoneticSkeleton(ct) === spSkel) return true;
+      return false;
+    });
+  });
+}
+
 function matchContact(rawText: string, contacts: TrustedContact[]): TrustedContact | null {
   const text = normalizeForMatch(rawText);
   const { words, stemmed } = tokenizeNormalizedWords(rawText);
+  const explicitPhrase = extractSpokenRecipientHint(rawText, false);
 
-  // Pass 1A: Exact phoneLast4, multi-word full name, whole-word name parts, or non-relation aliases across ALL contacts
+  // Pass 1A: Exact phoneLast4, multi-word full name, whole-word primary name parts, or non-relation aliases
   for (const contact of contacts) {
     if (
       contact.phoneLast4 &&
@@ -672,22 +1425,35 @@ function matchContact(rawText: string, contacts: TrustedContact[]): TrustedConta
       return contact;
     }
 
+    if (hasConflictingNamePart(explicitPhrase, contact)) {
+      continue;
+    }
+
     const full = normalizeForMatch(contact.name);
-    const parts = full.split(/\s+/).filter((p) => p.length >= 3 && p !== 'dr');
+    const parts = full.split(/\s+/).filter((p) => p.length >= 3 && !HONORIFIC_WORDS.has(p));
     if (parts.length >= 2 && text.includes(full)) {
       return contact;
     }
-    if (
-      parts.some(
-        (part) => words.includes(part) || stemmed.includes(part)
-      )
-    ) {
+
+    const allowGenericSinglePart = parts.length <= 1;
+    const primaryMatched = parts.some(
+      (part) =>
+        (allowGenericSinglePart || !GENERIC_SURNAME_OR_ORG_TOKENS.has(part)) &&
+        (words.includes(part) || stemmed.includes(part))
+    );
+    if (primaryMatched) {
       return contact;
     }
 
-    const matchedNameAlias = contact.aliases.some((alias) => {
+    const matchedNameAlias = (contact.aliases ?? []).some((alias) => {
       const normAlias = normalizeForMatch(alias);
-      if (normAlias.length < 2 || RELATION_ALIASES.has(normAlias)) return false;
+      if (
+        normAlias.length < 2 ||
+        RELATION_ALIASES.has(normAlias) ||
+        (!allowGenericSinglePart && GENERIC_SURNAME_OR_ORG_TOKENS.has(normAlias))
+      ) {
+        return false;
+      }
       return words.includes(normAlias) || stemmed.includes(normAlias);
     });
     if (matchedNameAlias) {
@@ -695,21 +1461,40 @@ function matchContact(rawText: string, contacts: TrustedContact[]): TrustedConta
     }
   }
 
-  // Pass 1B: Relation aliases (strictly whole-word so 'ಮಗ' never matches 'ಮಗಳು' or 'ನಿಮಗೆ', and 'son' never matches 'person')
-  for (const contact of contacts) {
-    const matchedRelation = contact.aliases.some((alias) => {
-      const normAlias = normalizeForMatch(alias);
-      if (!RELATION_ALIASES.has(normAlias)) return false;
-      return words.includes(normAlias) || stemmed.includes(normAlias);
-    });
-    if (matchedRelation) {
-      return contact;
+  // Pass 1B: Relation aliases only when no distinct non-relation person name was spoken
+  const hasNonRelationNameInHint = Boolean(
+    explicitPhrase &&
+      explicitPhrase
+        .split(/\s+/)
+        .map((w) => stripIndicCaseSuffix(normalizeForMatch(w)))
+        .some((w) => {
+          if (w.length < 2) return false;
+          const latin = transliterateBrahmicToLatin(w).toLowerCase().replace(/[^a-z]/g, '');
+          return (
+            !HONORIFIC_WORDS.has(latin) &&
+            !RELATION_ALIASES.has(w) &&
+            !RELATION_ALIASES.has(latin)
+          );
+        })
+  );
+
+  if (!hasNonRelationNameInHint) {
+    for (const contact of contacts) {
+      const matchedRelation = (contact.aliases ?? []).some((alias) => {
+        const normAlias = normalizeForMatch(alias);
+        if (!RELATION_ALIASES.has(normAlias)) return false;
+        return words.includes(normAlias) || stemmed.includes(normAlias);
+      });
+      if (matchedRelation) {
+        return contact;
+      }
     }
   }
 
-  // Pass 2: Transliterated + consonant-skeleton exact match (handles Kavita/Kavitha, Laxmi/Lakshmi, Rameesh/Ramesh, and all Indic scripts without confusing Rajesh/Mahesh/Priya with Ramesh)
+  // Pass 2: Transliterated phonetic-skeleton & tight 1-char spelling-drift match (never hijacks distinct names or surnames)
   const strippedRaw = rawText
-    .split(/\s+/)
+    .split(/[\s,.;!?'"()₹/:-]+/)
+    .filter(Boolean)
     .map(stripIndicCaseSuffix)
     .join(' ');
   const latinizedText = transliterateBrahmicToLatin(strippedRaw);
@@ -717,37 +1502,57 @@ function matchContact(rawText: string, contacts: TrustedContact[]): TrustedConta
     .toLowerCase()
     .replace(/[^a-z\s]/g, ' ')
     .split(/\s+/)
-    .filter((w) => w.length >= 3 && !STOP_WORDS.has(w));
+    .filter(
+      (w) =>
+        w.length >= 3 &&
+        !STOP_WORDS.has(w) &&
+        !HONORIFIC_WORDS.has(w) &&
+        !GENERIC_SURNAME_OR_ORG_TOKENS.has(w)
+    );
 
   if (spokenWords.length === 0) return null;
 
   for (const contact of contacts) {
+    if (hasConflictingNamePart(explicitPhrase, contact)) {
+      continue;
+    }
+
+    const nameParts = contact.name
+      .toLowerCase()
+      .replace(/[^a-z\s]/g, ' ')
+      .split(/\s+/)
+      .filter((t) => t.length >= 3 && !HONORIFIC_WORDS.has(t));
+    const allowGenericSinglePart = nameParts.length <= 1;
+
     const candidateTokens = [
-      ...contact.name.toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/),
-      ...contact.aliases
-        .filter((a) => /^[a-z\s]+$/i.test(a) && !RELATION_ALIASES.has(a.toLowerCase()))
+      ...nameParts.filter((t) => allowGenericSinglePart || !GENERIC_SURNAME_OR_ORG_TOKENS.has(t)),
+      ...(contact.aliases ?? [])
+        .filter(
+          (a) =>
+            /^[a-z\s]+$/i.test(a) &&
+            !RELATION_ALIASES.has(a.toLowerCase()) &&
+            (allowGenericSinglePart || !GENERIC_SURNAME_OR_ORG_TOKENS.has(a.toLowerCase()))
+        )
         .flatMap((a) => a.toLowerCase().split(/\s+/)),
-    ].filter((t) => t.length >= 4 && !STOP_WORDS.has(t));
+    ].filter((t) => t.length >= 3 && !STOP_WORDS.has(t) && !HONORIFIC_WORDS.has(t));
 
     for (const spoken of spokenWords) {
       const spokenSkel = phoneticSkeleton(spoken);
-      const spokenCons = consonantSkeleton(spoken);
       if (spokenSkel.length < 3) continue;
 
       for (const target of candidateTokens) {
         const targetSkel = phoneticSkeleton(target);
-        const targetCons = consonantSkeleton(target);
         if (targetSkel.length < 3) continue;
 
         if (spokenSkel === targetSkel) {
           return contact;
         }
-        // Consonant skeleton equality matches vowel/aspirate spelling drift (Kavita/Kavitha, Rameesh/Ramesh, Laxmi/Lakshmi, Nandani/Nandini)
-        // Require >=3 consonants AND same initial letter so short/unrelated words never collide
         if (
-          targetCons.length >= 3 &&
-          spokenCons.length >= 3 &&
-          spokenCons === targetCons
+          spoken.length >= 6 &&
+          target.length >= 6 &&
+          spoken[0] === target[0] &&
+          levenshtein(spoken, target) <= 1 &&
+          consonantSkeleton(spoken) === consonantSkeleton(target)
         ) {
           return contact;
         }
@@ -758,18 +1563,27 @@ function matchContact(rawText: string, contacts: TrustedContact[]): TrustedConta
   return null;
 }
 
-function detectBillCategory(rawText: string): 'electricity' | 'water' | 'mobile' | 'pharmacy' | null {
-  const t = rawText.toLowerCase();
+function detectBillCategory(rawText: string, canonicalEn = ''): 'electricity' | 'water' | 'mobile' | 'pharmacy' | null {
+  const t = `${rawText.toLowerCase()} ${canonicalEn}`;
   if (
-    /(electric|power|bescom|bestcom|current|light|ವಿದ್ಯುತ್|ಕರೆಂಟ್|बिजली|वीज|மின்சாரம்|కరెంట్|విద్యుత్|വൈദ്യുതി|বিদ্যুৎ)/.test(
+    /(electric|power|bescom|bestcom|current|karent|light|bijli|bijali|vidyut|minsaram|vaidyuti|veej|ವಿದ್ಯುತ್|ಕರೆಂಟ್|ಲೈಟ್|ಬೆಸ್ಕಾಂ|बिजली|वीज|மின்சாரம்|కరెంట్|విద్యుత్|വൈദ്യുതി|বিদ্যুৎ)/.test(
       t
     )
   )
     return 'electricity';
-  if (/(water|bwssb|ನೀರು|पानी|पाणी|தண்ணீர்|నీరు|വെള്ളം|জল)/.test(t)) return 'water';
-  if (/(mobile|phone|recharge|prepaid|ಮೊಬೈಲ್|रीचार्ज|मोबाइल|மொபைல்|రీఛార్జ్|മൊബൈൽ|মোবাইল)/.test(t))
+  if (/(water|bwssb|paani|pani|niru|neeru|tanni|thanni|vellam|jol|ನೀರು|ನೀರಿನ|पानी|पाणी|தண்ணீர்|నీరు|വെള്ളം|জল)/.test(t))
+    return 'water';
+  if (
+    /(mobile|phone|fon|recharge|richarj|prepaid|ಮೊಬೈಲ್|ಫೋನ್|ರೀಚಾರ್ಜ್|ರಿಚಾರ್ಜ್|रीचार्ज|मोबाइल|மொபைல்|రీఛార్జ్|മൊബൈൽ|মোবাইল)/.test(
+      t
+    )
+  )
     return 'mobile';
-  if (/(pharmacy|medicine|medical|chemist|apollo|ಔಷಧ|दवाई|औषध|மருந்து|మందులు|മരുന്ന്|ওষুধ)/.test(t))
+  if (
+    /(pharmacy|medicine|medical|chemist|apollo|dawai|davai|aushadha|oushadh|marundu|marundhu|mandu|marunnu|oshudh|ಔಷಧ|ಮೆಡಿಕಲ್|दवाई|औषध|மருந்து|మందులు|മരുന്ന്|ওষুধ)/.test(
+      t
+    )
+  )
     return 'pharmacy';
   return null;
 }
@@ -848,8 +1662,12 @@ export function buildDirectPayee(rawInput: string, optionalName?: string): Trust
     };
   }
 
-  // Case 3: Any arbitrary person / shop name
-  const cleanedName = trimmed.replace(/[^\p{L}\p{N}\s.'-]/gu, ' ').replace(/\s+/g, ' ').trim();
+  // Case 3: Any arbitrary person / shop name (keep Unicode \p{M} combining matras & viramas intact!)
+  const cleanedName = trimmed
+    .replace(/\u200c|\u200d/g, '')
+    .replace(/[^\p{L}\p{M}\p{N}\s.'-]/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
   if (cleanedName.length < 2) return null;
   const latinSlug = transliterateBrahmicToLatin(cleanedName)
     .toLowerCase()
@@ -867,20 +1685,98 @@ export function buildDirectPayee(rawInput: string, optionalName?: string): Trust
   };
 }
 
-function extractSpokenRecipientHint(textForAmount: string): string | null {
+function isNonRecipientWord(tok: string, nextTok?: string): boolean {
+  const cleanRaw = tok.replace(/\u200c|\u200d/g, '');
+  const stripped = stripIndicCaseSuffix(cleanRaw);
+  const lowerTok = stripped.toLowerCase();
+  if (
+    STOP_WORDS.has(lowerTok) ||
+    INDIC_STOP_WORDS.has(cleanRaw) ||
+    INDIC_STOP_WORDS.has(stripped)
+  ) {
+    return true;
+  }
+  const latinRaw = transliterateBrahmicToLatin(stripped).toLowerCase().replace(/[^a-z]/g, '');
+  if (!latinRaw) return true;
+  if (STOP_WORDS.has(latinRaw)) return true;
+  // Reject any inflected form of Indian currency, polite fillers, or payment verbs (never block names like Anup, Anupam, Kripa, Rupa, Pampa)
+  if (
+    /^(rupi|rupay|rupai|taka$|paise?$|paiso$|hanav|duddu|duddan|dayavit|kripya|kripaya|kaluhis|kalis|pavat|bhej|anuppu|anuppungal|pampu|pampandi|pampinch|ayakk)/.test(
+      latinRaw
+    )
+  ) {
+    return true;
+  }
+  const nextLatin = nextTok
+    ? mapSinglePhoneticToken(transliterateBrahmicToLatin(nextTok).toLowerCase().replace(/[^a-z]/g, ''))
+    : '';
+  if (
+    (latinRaw === 'khade' && nextLatin === 'si') ||
+    (latinRaw === 'kalu' && (nextLatin === 'si' || nextLatin === 'hisi'))
+  ) {
+    return true;
+  }
+  const canonicalPair = canonicalizeTransliteratedTokens(
+    nextLatin ? [latinRaw, nextLatin] : [latinRaw]
+  );
+  const canonicalTok = canonicalPair[0];
+  return (
+    STOP_WORDS.has(canonicalTok) ||
+    canonicalTok in ENGLISH_UNITS ||
+    canonicalTok === 'yes' ||
+    canonicalTok === 'ok'
+  );
+}
+
+function cleanRecipientCandidateTokens(rawWords: string[]): string {
+  const filtered: string[] = [];
+  for (let i = 0; i < rawWords.length; i += 1) {
+    const rawWord = rawWords[i];
+    if (/^\d/.test(rawWord)) {
+      if (filtered.length > 0) break;
+      continue;
+    }
+    const stripped = stripIndicCaseSuffix(rawWord);
+    const lowerStripped = stripped.toLowerCase();
+    if (filtered.length > 0 && (lowerStripped === 'for' || isNonRecipientWord(rawWord, rawWords[i + 1]))) {
+      break;
+    }
+    if (isNonRecipientWord(rawWord, rawWords[i + 1])) continue;
+    const isInitial = /^[a-z]\.?$/i.test(stripped);
+    if (stripped.length >= 2 || (isInitial && i + 1 < rawWords.length)) {
+      filtered.push(stripped);
+    }
+  }
+
+  // If leading word is a relation qualifier like "son Rahul" or "brother Vikram", keep the person's actual name
+  while (
+    filtered.length >= 2 &&
+    RELATION_ALIASES.has(normalizeForMatch(filtered[0])) &&
+    !HONORIFIC_WORDS.has(normalizeForMatch(filtered[0]).replace(/\./g, ''))
+  ) {
+    const normFirst = normalizeForMatch(filtered[0]);
+    if (normFirst === 'doctor' || normFirst === 'dr') break;
+    filtered.shift();
+  }
+
+  return filtered.join(' ').trim();
+}
+
+function extractSpokenRecipientHint(textForAmount: string, explicitOnly = false): string | null {
   // 1. English "to|for <Name>"
-  const toMatch = textForAmount.match(/(?:to|for)\s+([a-zA-Z\u0900-\u0DFF.\s]{2,30})/i);
+  const toMatch = textForAmount
+    .replace(/\u200c|\u200d/g, '')
+    .match(/\b(?:to|for)\s+([a-zA-Z\p{L}\p{M}.\s]{2,45})/iu);
   if (toMatch && toMatch[1]) {
-    const candidate = toMatch[1]
-      .replace(/\b(rupees|rupee|rs|only|please|now)\b/gi, '')
-      .replace(/\s+/g, ' ')
-      .trim();
-    if (candidate.length >= 2 && !STOP_WORDS.has(candidate.toLowerCase())) {
+    const candidate = cleanRecipientCandidateTokens(
+      toMatch[1].replace(/\s+/g, ' ').trim().split(/\s+/)
+    );
+    if (candidate.length >= 2) {
       return candidate;
     }
   }
 
-  // 2. Indic attached/spaced dative postposition anywhere in the phrase
+  // 2. Indic attached/spaced dative postposition OR transliterated "to"/"for" (e.g. ಟು, टू, டூ)
   const tokens = textForAmount
     .replace(/\u200c|\u200d/g, '')
     .split(/[\s,.;!?'"()₹/-]+/)
@@ -889,45 +1785,87 @@ function extractSpokenRecipientHint(textForAmount: string): string | null {
   for (let i = 0; i < tokens.length; i += 1) {
     const tok = tokens[i];
     if (/^\d+(?:\.\d+)?$/.test(tok)) continue;
-    const lowerTok = tok.toLowerCase();
-    if (STOP_WORDS.has(lowerTok) || INDIC_STOP_WORDS.has(tok)) continue;
+
+    // Transliterated preposition "to" / "for" (e.g. "ಟು ಪ್ರಿಯಾ", "टू प्रिया")
+    const latinRaw = transliterateBrahmicToLatin(tok).toLowerCase().replace(/[^a-z]/g, '');
+    const nextTok = tokens[i + 1];
+    if (nextTok && (latinRaw === 'tu' || latinRaw === 'to' || latinRaw === 'phar' || latinRaw === 'for')) {
+      const restCandidate = cleanRecipientCandidateTokens(tokens.slice(i + 1));
+      if (restCandidate.length >= 2) return restCandidate;
+    }
+
+    if (isNonRecipientWord(tok, nextTok)) continue;
 
     // Attached dative suffix (e.g. ಪ್ರಿಯಾಗೆ, प्रियाला, பிரியாவுக்கு, ప్రియాకి, സുരേഷിന്, প্রিয়াকে)
     const stripped = stripIndicCaseSuffix(tok);
-    if (stripped !== tok && stripped.length >= 2 && !INDIC_STOP_WORDS.has(stripped)) {
-      return stripped;
+    if (stripped !== tok && stripped.length >= 2 && !isNonRecipientWord(stripped)) {
+      // Collect preceding contiguous name tokens if multi-word (e.g. "ರಾಜೇಶ್ ಕುಮಾರ್‌ಗೆ")
+      const phraseParts = [stripped];
+      for (let k = i - 1; k >= 0; k -= 1) {
+        const prev = tokens[k];
+        if (/^\d/.test(prev) || isNonRecipientWord(prev, tokens[k + 1])) break;
+        const cleanPrev = stripIndicCaseSuffix(prev);
+        if (cleanPrev.length < 2) break;
+        phraseParts.unshift(cleanPrev);
+      }
+      return phraseParts.join(' ');
     }
 
-    // Spaced dative postposition right after a name (e.g. ಪ್ರಿಯಾ ಅವರಿಗೆ, प्रिया को, ప్రియా కు, রাহুল কে)
-    const next = tokens[i + 1];
+    // Spaced dative postposition (both Indic AND Romanized like "Priya ge", "Rajesh Kumar ko", "Ramesh avarige")
     if (
-      next &&
-      /^(ಅವರಿಗೆ|ಗೆ|को|কে|க்கு|కి|కు|గారికి|യ്ക്ക്|ന്|ला)$/.test(next) &&
+      nextTok &&
+      (/^(ಅವರಿಗೆ|ಅವರನ್ನು|ಗೆ|को|কে|க்கு|కి|కు|గారికి|യ്ക്ക്|ന്|ला|ना)$/.test(nextTok) ||
+        /^(avarige|avare|ge|ko|ke|ki|ku|kku|gariki|la|na)$/i.test(nextTok)) &&
       tok.length >= 2
     ) {
-      return tok;
+      const phraseParts = [tok];
+      for (let k = i - 1; k >= 0; k -= 1) {
+        const prev = tokens[k];
+        if (/^\d/.test(prev) || isNonRecipientWord(prev, tokens[k + 1])) break;
+        const cleanPrev = stripIndicCaseSuffix(prev);
+        if (cleanPrev.length < 2 && !/^[a-z]\.?$/i.test(cleanPrev)) break;
+        phraseParts.unshift(cleanPrev);
+      }
+      return phraseParts.join(' ');
+    }
+
+    // Attached Romanized Kannada/Hindi dative suffix without space (e.g. "Rameshge", "Rameshavarige", but NEVER "George")
+    const avarigeMatch = tok.match(/^([a-z]{2,})avarige$/i);
+    if (avarigeMatch && !STOP_WORDS.has(avarigeMatch[1].toLowerCase())) {
+      return avarigeMatch[1];
+    }
+    const geMatch = tok.match(/^([a-z]{3,}(?:sh|ch|k|p|t|m|v|y|b|h))ge$/i);
+    if (geMatch && !STOP_WORDS.has(geMatch[1].toLowerCase())) {
+      return geMatch[1];
     }
   }
 
-  // 3. Fallback: pick first clean non-stopword, non-numeric word if sentence clearly contains a send verb/amount
-  for (const tok of tokens) {
-    if (/^\d+(?:\.\d+)?[a-z]?$/i.test(tok)) continue;
+  if (explicitOnly) {
+    return null;
+  }
+
+  // 3. Fallback: collect contiguous non-stopword, non-numeric name tokens (handles "Pay Rajesh Kumar 500")
+  const fallbackWords: string[] = [];
+  for (let i = 0; i < tokens.length; i += 1) {
+    const tok = tokens[i];
+    if (/^\d+(?:\.\d+)?[a-z]?$/i.test(tok)) {
+      if (fallbackWords.length > 0) break;
+      continue;
+    }
     const stripped = stripIndicCaseSuffix(tok);
-    const lowerStripped = stripped.toLowerCase();
+    const isInitial = /^[a-z]\.?$/i.test(stripped);
     if (
-      stripped.length >= 2 &&
-      !STOP_WORDS.has(lowerStripped) &&
-      !INDIC_STOP_WORDS.has(stripped) &&
+      (stripped.length >= 2 || (isInitial && i + 1 < tokens.length)) &&
+      !isNonRecipientWord(tok, tokens[i + 1]) &&
       !/^(to|for|rs|k)$/i.test(stripped)
     ) {
-      const latinCheck = transliterateBrahmicToLatin(stripped).toLowerCase();
-      if (!STOP_WORDS.has(latinCheck)) {
-        return stripped;
-      }
+      fallbackWords.push(stripped);
+    } else if (fallbackWords.length > 0) {
+      break;
     }
   }
 
-  return null;
+  return fallbackWords.length > 0 ? fallbackWords.join(' ').trim() : null;
 }
 
 export function parseVoiceCommand(
@@ -936,6 +1874,7 @@ export function parseVoiceCommand(
 ): ParsedVoiceCommand {
   const cleaned = normalizeDigits(transcript).trim();
   const lower = cleaned.toLowerCase();
+  const canonicalEn = buildCanonicalEnglishText(cleaned);
 
   if (!cleaned) {
     return {
@@ -949,14 +1888,20 @@ export function parseVoiceCommand(
     };
   }
 
-  // 1. Explicit Confirmation / Cancel / Repeat / Help intents across all 8 languages + spoken English
+  // 1. Explicit Confirmation / Cancel / Repeat / Help intents across all 8 languages + cross-script phonetic forms
   // Note: Use (?=$|[\s.,!?]) instead of \b because \b does not match Indic Unicode word characters
   if (
-    /^(yes|confirm|ok|okay|proceed|pay now|go ahead|haudu|sari|haan|theek|aam|avunu|athe|hoy|ha|ಹೌದು|ಖಚಿತ|ಸರಿ|हाँ|पुष्टि|ठीक|होय|ஆம்|உறுதி|అవును|నిర్ధారించు|അതെ|ഉറപ്പാക്കുക|হ্যাঁ|নিশ্চিত)(?=$|[\s.,!?])/.test(
+    /^(yes|confirm|ok|okay|proceed|pay now|go ahead|haudu|houdu|howdu|sari|haan|han|haa|theek|thik|pakka|aam|avunu|athe|hoy|ho|ha|ಹೌದು|ಹಾಂ|ಖಚಿತ|ಸರಿ|ಒಪ್ಪಿಗೆ|ಠೀಕ್|हाँ|पुष्टि|ठीक|होय|ஆம்|உறுதி|అవును|నిర్ధారించు|അതെ|ഉറപ്പാക്കുക|হ্যাঁ|নিশ্চিত)(?=$|[\s.,!?])/.test(
       lower
     ) ||
-    /(yes confirm|confirm payment|confirm transfer|confirm and pay|please confirm|i confirm|ಹೌದು ಕಳುಹಿಸಿ|हाँ भेजें|ஆம் அனுப்பு|అవును పంపు)/.test(
+    /^(yes|confirm|ok|okay|proceed|pay now|go ahead|haudu|houdu|howdu|sari|haan|han|haa|theek|thik|pakka|aam|avunu|athe|hoy|ho|ha)(?=$|\s)/.test(
+      canonicalEn
+    ) ||
+    /(yes confirm|confirm payment|confirm transfer|confirm and pay|please confirm|i confirm|theek hai|thik hai|confirm karo|ಹೌದು ಕಳುಹಿಸಿ|ಹೌದು ಮಾಡಿ|ಸರಿ ಕಳುಹಿಸಿ|ಕನ್ಫರ್ಮ್ ಮಾಡಿ|हाँ भेजें|ஆம் அனுப்பு|అవును పంపు)/.test(
       lower
+    ) ||
+    /(yes confirm|confirm payment|confirm transfer|confirm and pay|please confirm|i confirm|theek hai|thik hai|confirm karo|han confirm|haan confirm|haudu kaluhisi|sari kaluhisi)/.test(
+      canonicalEn
     )
   ) {
     return {
@@ -971,11 +1916,19 @@ export function parseVoiceCommand(
   }
 
   if (
-    /^(no|stop|cancel|abort|beda|nahi|vendam|vaddu|venda)(?=$|[\s.,!?])/.test(lower) ||
-    /(cancel payment|cancel transfer|stop payment|don't send|do not send|go back|abort)/.test(
+    /^(no|stop|cancel|abort|beda|bedaa|nahi|nahin|nako|vendam|vendaam|vaddu|vaddhu|venda|radd|raddu|batil)(?=$|[\s.,!?])/.test(
       lower
     ) ||
-    /(ರದ್ದು|ಬೇಡ|ನಿಲ್ಲಿಸಿ|रद्द|नहीं|बंद|नाही|ரத்து|வேண்டாம்|రద్దు|వద్దు|റദ്ദാക്കുക|വേണ്ട|বাতিল|না(?=$|[\s.,!?]))/.test(
+    /^(no|stop|cancel|abort|beda|bedaa|nahi|nahin|nako|vendam|vendaam|vaddu|vaddhu|venda|radd|raddu|batil)(?=$|\s)/.test(
+      canonicalEn
+    ) ||
+    /(cancel payment|cancel transfer|stop payment|don't send|do not send|go back|abort|cancel karo|radd karo|mat bhejo|nillisi|wapas|vapas)/.test(
+      lower
+    ) ||
+    /(cancel payment|cancel transfer|stop payment|do not send|go back|abort|\bcancel\b|cancel karo|radd karo|mat bhejo|mat bejo|nillisi|wapas|vapas)/.test(
+      canonicalEn
+    ) ||
+    /(ರದ್ದು|ಬೇಡ|ನಿಲ್ಲಿಸಿ|ವಾಪಸ್|ಹಿಂದಕ್ಕೆ|ನಹೀಂ|रद्द|नहीं|बंद|नाही|ரத்து|வேண்டாம்|రద్దు|వద్దు|റദ്ദാക്കുക|വേണ്ട|বাতিল|না(?=$|[\s.,!?]))/.test(
       lower
     )
   ) {
@@ -991,8 +1944,13 @@ export function parseVoiceCommand(
   }
 
   if (
-    /\b(repeat|again|pardon|say again|read aloud|matte)\b/.test(lower) ||
-    /(ಮತ್ತೆ ಹೇಳಿ|ಪುನಃ|फिर से|दोबारा|पुन्हा|மீண்டும்|మళ్ళీ|വീണ്ടും|আবার)/.test(lower)
+    /\b(repeat|again|pardon|say again|read aloud|matte|innomme|dobara|phir se|fir se|punha|meendum|malli|veendum|abar)\b/.test(
+      lower
+    ) ||
+    /\b(repeat|again|pardon|say again|read aloud|matte|innomme|dobara|phir se|fir se|punha|meendum|malli|veendum|abar)\b/.test(
+      canonicalEn
+    ) ||
+    /(ಮತ್ತೆ ಹೇಳಿ|ಇನ್ನೊಮ್ಮೆ|ಪುನಃ|फिर से|दोबारा|पुन्हा|மீண்டும்|మళ్ళీ|വീണ്ടും|আবার)/.test(lower)
   ) {
     return {
       intent: 'REPEAT',
@@ -1006,8 +1964,13 @@ export function parseVoiceCommand(
   }
 
   if (
-    /\b(help|guide|how to|sahaya|madad)\b/.test(lower) ||
-    /(ಸಹಾಯ|ಮಾರ್ಗದರ್ಶನ|मदद|सहायता|உதவி|సహాయం|സഹായം|সাহায্য)/.test(lower)
+    /\b(help|guide|how to|sahaya|sahayata|madad|madath|uthavi|sahayam|sahajya|margadarshan)\b/.test(
+      lower
+    ) ||
+    /\b(help|guide|how to|sahaya|sahayata|madad|madath|uthavi|sahayam|sahajya|margadarshan)\b/.test(
+      canonicalEn
+    ) ||
+    /(ಸಹಾಯ|ಮಾರ್ಗದರ್ಶನ|ಹೇಗೆ ಮಾಡ|मदद|सहायता|உதவி|సహాయం|സഹായം|সাহায্য)/.test(lower)
   ) {
     return {
       intent: 'HELP',
@@ -1020,10 +1983,13 @@ export function parseVoiceCommand(
     };
   }
 
-  // 2. Balance Check across 8 languages
+  // 2. Balance Check across 8 languages + Romanized + cross-script phonetic forms
   if (
-    /(balance|balence|how much money|check account|khata|khate|byalens|ಬ್ಯಾಲೆನ್ಸ್|ಖಾತೆ|ಹಣ ಎಷ್ಟಿದೆ|बैलेंस|खाते|कितने पैसे|शिल्लक|இருப்பு|பேலன்ஸ்|బ్యాలెన్స్|ఖాతా|ബാലൻസ്|ব্যালেন্স|অ্যাকাউন্ট)/.test(
+    /(balance|balence|how much money|check account|khata|khate|byalens|eshtu hana|hana eshtide|duddu eshtide|eshtu duddu|shilku|shillak|kitne paise|paisa kitna|iruppu|evvalavu panam|enta dabbu|ethra panam|koto taka|ಬ್ಯಾಲೆನ್ಸ್|ಖಾತೆ|ಹಣ ಎಷ್ಟಿದೆ|ದುಡ್ಡು ಎಷ್ಟಿದೆ|ಎಷ್ಟು ದುಡ್ಡು|ಎಷ್ಟು ಹಣ|ಶಿಲ್ಕು|बैलेंस|खाते|कितने पैसे|शिल्लक|இருப்பு|பேலன்ஸ்|బ్యాలెన్స్|ఖాతా|ബാലൻസ്|ব্যালেন্স|অ্যাকাউন্ট)/.test(
       lower
+    ) ||
+    /\b(balance|how much money|check account|check my account|khata|khate|kitne paise|kitna paisa|paisa kitna|kitna hai|eshtu hana|hana eshtide|duddu eshtide|eshtu duddu|shilku|iruppu)\b/.test(
+      canonicalEn
     )
   ) {
     return {
@@ -1037,10 +2003,13 @@ export function parseVoiceCommand(
     };
   }
 
-  // 3. Transaction History / Passbook across 8 languages
+  // 3. Transaction History / Passbook across 8 languages + Romanized + cross-script phonetic forms
   if (
-    /(history|transactions|transaction|passbook|past payment|recent|statement|itihasa|ಇತಿಹಾಸ|ವಹಿವಾಟು|इतिहास|लेनदेन|व्यवहार|வரலாறு|பரிவர்த்தனை|చరిత్ర|లావాదేవీ|ചരിത്രം|ഇടപാട്|ইতিহাস|লেনদেন)/.test(
+    /(history|transactions|transaction|passbook|past payment|recent|statement|itihasa|lenden|len den|vyavahar|wahivatu|vahivatu|raseed|raseedi|hindina|pichla|ಇತಿಹಾಸ|ವಹಿವಾಟು|ಹಿಂದಿನ ಪಾವತಿ|ಹಳೆಯ ಪಾವತಿ|ರಸೀದಿ|इतिहास|लेनदेन|व्यवहार|வரலாறு|பரிவர்த்தனை|చరిత్ర|లావాదేవీ|ചരിത്രം|ഇടപാട്|ইতিহাস|লেনদেন)/.test(
       lower
+    ) ||
+    /\b(history|transactions|transaction|passbook|past payment|recent|statement|itihasa|lenden|len den|vyavahar|vahivatu|raseed|hindina|pichla)\b/.test(
+      canonicalEn
     )
   ) {
     return {
@@ -1056,9 +2025,10 @@ export function parseVoiceCommand(
 
   // 4. Contacts & Settings
   if (
-    /(contacts|family members|recipients|trusted list|ಸಂಪರ್ಕ|संपर्क|தொடர்பு|సంప్రదింపు|ബന്ധങ്ങൾ|পরিচিতি)/.test(
+    /(contacts|family members|recipients|trusted list|sampark|samparka|todarpu|bandhangal|parichiti|ಸಂಪರ್ಕ|संपर्क|தொடர்பு|సంప్రదింపు|ബന്ധങ്ങൾ|পরিচিতি)/.test(
       lower
-    )
+    ) ||
+    /\b(contacts|family members|recipients|trusted list)\b/.test(canonicalEn)
   ) {
     return {
       intent: 'OPEN_CONTACTS',
@@ -1072,9 +2042,10 @@ export function parseVoiceCommand(
   }
 
   if (
-    /(settings|language|privacy|font|text size|ಸೆಟ್ಟಿಂಗ್|ಭಾಷೆ|सेटिंग|भाषा|அமைப்பு|மொழி|సెట్టింగ్|భాష|ക്രമീകരണം|সেটিংস|ভাষা)/.test(
+    /(settings|language|privacy|font|text size|bhasha|bhashe|mozhi|ಸೆಟ್ಟಿಂಗ್|ಭಾಷೆ|सेटिंग|भाषा|அமைப்பு|மொழி|సెట్టింగ్|భాష|ക്രമീകരണം|সেটিংস|ভাষা)/.test(
       lower
-    )
+    ) ||
+    /\b(settings|language|privacy|font|text size)\b/.test(canonicalEn)
   ) {
     return {
       intent: 'OPEN_SETTINGS',
@@ -1091,7 +2062,7 @@ export function parseVoiceCommand(
   const directId = extractDirectIdentifier(cleaned);
   const textForAmount = directId ? directId.strippedText : cleaned;
 
-  const billCategory = detectBillCategory(lower);
+  const billCategory = detectBillCategory(lower, canonicalEn);
   const amount = extractAmount(textForAmount);
   const matchedByUpi = directId
     ? contacts.find((c) => c.upiId.toLowerCase() === directId.identifier) ?? null
@@ -1099,7 +2070,10 @@ export function parseVoiceCommand(
   const matchedContact = matchedByUpi ?? matchContact(cleaned, contacts);
 
   if (
-    /(bill|recharge|ಬಿಲ್|बिल|रीचार्ज|பில்|బిల్లు|ബിൽ|বিল)/.test(lower) ||
+    /(bill|recharge|richarj|ಬಿಲ್|ರೀಚಾರ್ಜ್|ರಿಚಾರ್ಜ್|बिल|रीचार्ज|பில்|బిల్లు|ബിൽ|বিল)/.test(
+      lower
+    ) ||
+    /\b(bill|recharge|bijli|bijali|paani|pani|niru|neeru|vidyut)\b/.test(canonicalEn) ||
     billCategory
   ) {
     return {
@@ -1114,16 +2088,22 @@ export function parseVoiceCommand(
   }
 
   // 6. Send Money (includes trusted contacts AND any new person / UPI ID / mobile number)
-  const hasSendKeyword =
-    /(send|pay|transfer|give|rupees|rupee|rs|₹|kaluhisi|kalisi|haku|kodu|bhejo|bhejiye|pathava|anuppu|pampu|ayakkuka|pathao|ಕಳುಹಿಸಿ|ಕಳುಹಿಸು|ಪಾವತಿಸಿ|ರೂಪಾಯಿ|भेजें|भेजो|रुपये|पाठवा|அனுப்பு|பணம்|ரூபாய்|పంపు|చెల్లించు|రూపాయలు|അയക്കുക|രൂപ|পাঠান|টাকা)/.test(
+  const hasSendVerb =
+    /(send|pay|transfer|give|kaluhisi|kalisi|kalisu|haku|haaki|kodu|kodi|bhejo|bejo|bhejiye|pathava|anuppu|pampu|ayakkuka|pathao|ಕಳುಹಿಸಿ|ಕಳುಹಿಸು|ಕಳಿಸಿ|ಕಳಿಸು|ಪಾವತಿಸಿ|ಪಾವತಿಸು|ಹಾಕಿ|ಹಾಕು|ಕೊಡಿ|ಕೊಡು|भेजें|भेजो|पाठवा|அனுப்பு|பணம்|పంపు|చెల్లించు|അയക്കുക|পাঠান)/.test(
       lower
+    ) ||
+    /\b(send|pay|transfer|give|kaluhisi|kalisi|kaluhisu|kalisu|pavatisi|haku|haaki|kodu|kodi|bhejo|bejo|bhejen|bhejiye|pathava|anuppu|pampu|ayakkuka|pathao)\b/.test(
+      canonicalEn
     );
 
-  if (hasSendKeyword || matchedContact || directId || amount !== null) {
-    let spokenHint: string | null = directId && !matchedContact ? directId.identifier : null;
+  const explicitRecipientHint =
+    !matchedContact && !directId ? extractSpokenRecipientHint(textForAmount, true) : null;
+
+  if (hasSendVerb || matchedContact || directId || amount !== null || explicitRecipientHint) {
+    let spokenHint: string | null = directId && !matchedContact ? directId.identifier : explicitRecipientHint;
 
     if (!matchedContact && !spokenHint) {
-      spokenHint = extractSpokenRecipientHint(textForAmount);
+      spokenHint = extractSpokenRecipientHint(textForAmount, false);
     }
 
     const intent: VoiceIntent = 'SEND_MONEY';

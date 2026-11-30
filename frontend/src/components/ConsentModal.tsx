@@ -107,18 +107,18 @@ export function ConsentModal({ isOpen, language, onAccept, onDecline }: ConsentM
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-[#061A17]/65 backdrop-blur-sm flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="mic-consent-title"
     >
-      <div className="bg-white border border-slate-200 rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-xl space-y-6">
+      <div className="bg-white border border-[#E2E8E5] rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-xl space-y-6">
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center shrink-0">
-              <Mic className="w-6 h-6 text-blue-700" />
+            <div className="w-12 h-12 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0">
+              <Mic className="w-6 h-6 text-[#0D7A5F]" />
             </div>
-            <h2 id="mic-consent-title" className="text-2xl font-bold text-[#0F1E3D]">
+            <h2 id="mic-consent-title" className="text-2xl font-bold text-[#0B2B26]">
               {copy.title}
             </h2>
           </div>
@@ -126,26 +126,26 @@ export function ConsentModal({ isOpen, language, onAccept, onDecline }: ConsentM
             type="button"
             onClick={onDecline}
             aria-label="Close permission dialog"
-            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-slate-600 hover:bg-slate-100 cursor-pointer"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#4A5D58] hover:bg-[#F2F6F4] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <p className="text-lg text-slate-700">{copy.subtitle}</p>
+        <p className="text-lg text-[#4A5D58]">{copy.subtitle}</p>
 
-        <ul className="space-y-3 text-base text-slate-800">
+        <ul className="space-y-3 text-base text-[#0B2B26]">
           <li className="flex items-start gap-3">
-            <ShieldCheck className="w-5 h-5 text-emerald-700 shrink-0 mt-1" />
+            <ShieldCheck className="w-5 h-5 text-[#0D7A5F] shrink-0 mt-1" />
             <span>{copy.bullet1}</span>
           </li>
           <li className="flex items-start gap-3">
-            <ShieldCheck className="w-5 h-5 text-emerald-700 shrink-0 mt-1" />
+            <ShieldCheck className="w-5 h-5 text-[#0D7A5F] shrink-0 mt-1" />
             <span>{copy.bullet2}</span>
           </li>
           <li className="flex items-start gap-3">
             <ShieldAlert className="w-5 h-5 text-amber-700 shrink-0 mt-1" />
-            <span className="font-semibold text-slate-900">{copy.bullet3}</span>
+            <span className="font-semibold text-[#0B2B26]">{copy.bullet3}</span>
           </li>
         </ul>
 
@@ -153,14 +153,14 @@ export function ConsentModal({ isOpen, language, onAccept, onDecline }: ConsentM
           <button
             type="button"
             onClick={onAccept}
-            className="flex-1 min-h-[54px] px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-base cursor-pointer"
+            className="flex-1 min-h-[54px] px-5 py-3 rounded-xl bg-[#0D7A5F] hover:bg-[#0A624C] text-white font-bold text-base cursor-pointer"
           >
             {copy.allowBtn}
           </button>
           <button
             type="button"
             onClick={onDecline}
-            className="flex-1 min-h-[54px] px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-900 font-semibold text-base cursor-pointer"
+            className="flex-1 min-h-[54px] px-5 py-3 rounded-xl bg-[#F6F8F7] hover:bg-[#EBF1EE] border border-[#DDE5E1] text-[#0B2B26] font-semibold text-base cursor-pointer"
           >
             {copy.declineBtn}
           </button>

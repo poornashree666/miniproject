@@ -17,15 +17,18 @@ export function buildApiUrl(path: string): string {
   return `${API_BASE_URL}${normalizedPath}`;
 }
 
+let memoryToken: string | null = null;
+
 export function getStoredToken(): string | null {
   try {
-    return sessionStorage.getItem(TOKEN_STORAGE_KEY);
+    return sessionStorage.getItem(TOKEN_STORAGE_KEY) || memoryToken;
   } catch {
-    return null;
+    return memoryToken;
   }
 }
 
 export function setStoredToken(token: string | null): void {
+  memoryToken = token;
   try {
     if (token) {
       sessionStorage.setItem(TOKEN_STORAGE_KEY, token);
@@ -33,7 +36,7 @@ export function setStoredToken(token: string | null): void {
       sessionStorage.removeItem(TOKEN_STORAGE_KEY);
     }
   } catch {
-    // Ignore storage issues in restricted frames
+    // Fallback safely to memoryToken in restricted frames
   }
 }
 
@@ -56,12 +59,17 @@ async function apiRequest<T>(path: string, options: RequestInit = {}): Promise<T
     });
   } catch {
     throw new Error(
-      'Unable to reach the SwaraUPI backend server. Please ensure the local Express server is running.'
+      'Unable to reach the SwaraUPI backend server. Please ensure the server is running.'
     );
   }
 
   const data = (await response.json().catch(() => ({}))) as T & { error?: string };
   if (!response.ok) {
+    if (response.status >= 500 && !data.error) {
+      throw new Error(
+        `Unable to reach the backend service (HTTP ${response.status}). Make sure you run the full app using "npm run dev".`
+      );
+    }
     throw new Error(data.error || `Request failed (${response.status})`);
   }
   return data;

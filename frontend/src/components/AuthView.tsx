@@ -45,7 +45,7 @@ const AUTH_COPY: Record<
       'Step-by-step spoken guidance, large readable buttons, and double confirmation before every transfer. Designed specifically for senior citizens.',
     signInTab: 'Sign In',
     signUpTab: 'Create Account',
-    demoButton: 'Try Demo Elder Account (Aravind Rao)',
+    demoButton: 'Try Demo Elder Account (Mahantesh Rao)',
     fullNameLabel: 'Full Name',
     emailLabel: 'Email Address',
     phoneLabel: 'Last 4 Digits of Mobile Number',
@@ -65,7 +65,7 @@ const AUTH_COPY: Record<
       'ಹಂತ-ಹಂತದ ಧ್ವನಿ ಮಾರ್ಗದರ್ಶನ, ದೊಡ್ಡ ಬಟನ್‌ಗಳು ಮತ್ತು ಪ್ರತಿ ಪಾವತಿಗೂ ಮುನ್ನ ದ್ವಿಗುಣ ದೃಢೀಕರಣ. ಹಿರಿಯ ನಾಗರಿಕರಿಗಾಗಿ ವಿಶೇಷವಾಗಿ ವಿನ್ಯಾಸಗೊಳಿಸಲಾಗಿದೆ.',
     signInTab: 'ಲಾಗಿನ್ ಮಾಡಿ',
     signUpTab: 'ಹೊಸ ಖಾತೆ ತೆರೆಯಿರಿ',
-    demoButton: 'ಡೆಮೊ ಹಿರಿಯರ ಖಾತೆ ಪ್ರಯತ್ನಿಸಿ (ಅರವಿಂದ್ ರಾವ್)',
+    demoButton: 'ಡೆಮೊ ಹಿರಿಯರ ಖಾತೆ ಪ್ರಯತ್ನಿಸಿ (ಮಹಂತೇಶ್ ರಾವ್)',
     fullNameLabel: 'ಪೂರ್ಣ ಹೆಸರು',
     emailLabel: 'ಇಮೇಲ್ ವಿಳಾಸ',
     phoneLabel: 'ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯ ಕೊನೆಯ 4 ಅಂಕೆಗಳು',
@@ -85,7 +85,7 @@ const AUTH_COPY: Record<
       'हर कदम पर आवाज़ द्वारा मार्गदर्शन, बड़े साफ़ बटन, और भुगतान से पहले दोहरी पुष्टि। वरिष्ठ नागरिकों के लिए विशेष रूप से तैयार।',
     signInTab: 'साइन इन',
     signUpTab: 'नया खाता बनाएं',
-    demoButton: 'डेमो वरिष्ठ खाता आज़माएं (अरविंद राव)',
+    demoButton: 'डेमो वरिष्ठ खाता आज़माएं (महंतेश राव)',
     fullNameLabel: 'पूरा नाम',
     emailLabel: 'ईमेल पता',
     phoneLabel: 'मोबाइल नंबर के अंतिम 4 अंक',
@@ -105,7 +105,7 @@ const AUTH_COPY: Record<
       'படிப்படியான குரல் வழிகாட்டுதல், பெரிய எழுத்து பொத்தான்கள் மற்றும் ஒவ்வொரு பரிமாற்றத்திற்கும் முன் இரட்டை உறுதிப்படுத்தல்.',
     signInTab: 'உள்நுழைக',
     signUpTab: 'கணக்கு உருவாக்கு',
-    demoButton: 'டெமோ கணக்கை முயற்சிக்கவும் (Aravind Rao)',
+    demoButton: 'டெமோ கணக்கை முயற்சிக்கவும் (Mahantesh Rao)',
     fullNameLabel: 'முழுப் பெயர்',
     emailLabel: 'மின்னஞ்சல் முகவரி',
     phoneLabel: 'மொபைல் எண்ணின் கடைசி 4 இலக்கங்கள்',
@@ -125,7 +125,7 @@ const AUTH_COPY: Record<
       'దశలవారీ వాయిస్ గైడెన్స్, పెద్ద బటన్లు మరియు ప్రతి చెల్లింపుకు ముందు రెట్టింపు నిర్ధారణ.',
     signInTab: 'సైన్ ఇన్',
     signUpTab: 'ఖాతా సృష్టించండి',
-    demoButton: 'డెమో ఖాతాను ప్రయత్నించండి (Aravind Rao)',
+    demoButton: 'డెమో ఖాతాను ప్రయత్నించండి (Mahantesh Rao)',
     fullNameLabel: 'పూర్తి పేరు',
     emailLabel: 'ఇమెయిల్ చిరునామా',
     phoneLabel: 'మొబైల్ నంబర్ చివరి 4 అంకెలు',
@@ -145,7 +145,7 @@ const AUTH_COPY: Record<
       'ഘട്ടം ഘട്ടമായുള്ള ശബ്ദ നിർദ്ദേശങ്ങൾ, വലിയ ബട്ടണുകൾ, ഓരോ പേയ്മെന്റിനും മുമ്പ് ഇരട്ട സ്ഥിരീകരണം.',
     signInTab: 'സൈൻ ഇൻ',
     signUpTab: 'അക്കൗണ്ട് തുടങ്ങുക',
-    demoButton: 'ഡെമോ അക്കൗണ്ട് പരീക്ഷിക്കുക (Aravind Rao)',
+    demoButton: 'ഡെമോ അക്കൗണ്ട് പരീക്ഷിക്കുക (Mahantesh Rao)',
     fullNameLabel: 'പൂർണ്ണ നാമം',
     emailLabel: 'ഇമെയിൽ വിലാസം',
     phoneLabel: 'മൊബൈൽ നമ്പറിന്റെ അവസാന 4 അക്കങ്ങൾ',
@@ -165,7 +165,7 @@ const AUTH_COPY: Record<
       'टप्प्याटप्प्याने आवाजाद्वारे मार्गदर्शन, मोठी बटणे आणि प्रत्येक व्यवहारापूर्वी दुहेरी सुरक्षा पुष्टी.',
     signInTab: 'साइन इन',
     signUpTab: 'नवीन खाते तयार करा',
-    demoButton: 'डेमो खाते वापरून पहा (Aravind Rao)',
+    demoButton: 'डेमो खाते वापरून पहा (Mahantesh Rao)',
     fullNameLabel: 'पूर्ण नाव',
     emailLabel: 'ईमेल पत्ता',
     phoneLabel: 'मोबाईल नंबरचे शेवटचे 4 अंक',
@@ -185,7 +185,7 @@ const AUTH_COPY: Record<
       'ধাপে ধাপে ভয়েস গাইডেন্স, বড় স্পষ্ট বাটন এবং প্রতিটি লেনদেনের আগে দ্বিগুণ নিশ্চিতকরণ।',
     signInTab: 'সাইন ইন',
     signUpTab: 'অ্যাকাউন্ট তৈরি করুন',
-    demoButton: 'ডেমো অ্যাকাউন্ট চেষ্টা করুন (Aravind Rao)',
+    demoButton: 'ডেমো অ্যাকাউন্ট চেষ্টা করুন (Mahantesh Rao)',
     fullNameLabel: 'পুরো নাম',
     emailLabel: 'ইমেল ঠিকানা',
     phoneLabel: 'মোবাইল নম্বরের শেষ ৪টি সংখ্যা',
@@ -212,29 +212,57 @@ export function AuthView({ onAuthenticated }: AuthViewProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [imgFailed, setImgFailed] = useState(false);
+  const errorBoxRef = React.useRef<HTMLDivElement | null>(null);
 
   const copy = AUTH_COPY[language];
+
+  function showFormError(message: string) {
+    setError(message);
+    requestAnimationFrame(() => {
+      errorBoxRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+
+    const trimmedName = fullName.trim();
+    const trimmedEmail = email.trim().toLowerCase();
+    const trimmedPhone = phoneLast4.replace(/\D/g, '').slice(-4);
+
+    if (mode === 'signup' && trimmedName.length < 2) {
+      showFormError('Please enter your full name (at least 2 letters).');
+      return;
+    }
+
+    if (!trimmedEmail || !trimmedEmail.includes('@') || trimmedEmail.length < 5) {
+      showFormError('Please enter a valid email address (example: name@gmail.com).');
+      return;
+    }
+
+    if (password.length < 6) {
+      showFormError('Please enter a password with at least 6 characters.');
+      return;
+    }
+
     setLoading(true);
     try {
       if (mode === 'login') {
-        const user = await loginUser(email, password);
+        const user = await loginUser(trimmedEmail, password);
         onAuthenticated(user);
       } else {
         const user = await signupUser({
-          fullName,
-          email,
+          fullName: trimmedName,
+          email: trimmedEmail,
           password,
-          phoneLast4: phoneLast4 || '3092',
+          phoneLast4: trimmedPhone || '3092',
           language,
         });
         onAuthenticated(user);
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to authenticate.');
+      showFormError(err instanceof Error ? err.message : 'Unable to authenticate.');
     } finally {
       setLoading(false);
     }
@@ -254,15 +282,15 @@ export function AuthView({ onAuthenticated }: AuthViewProps) {
   }
 
   return (
-    <div className="min-h-screen bg-[#F4F7FA] text-slate-900 flex flex-col">
+    <div className="min-h-screen bg-[#F6F8F7] text-[#0B2B26] flex flex-col">
       {/* Clean 3-Zone Top Bar */}
-      <header className="w-full border-b border-slate-200 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
-          <div className="text-xl font-bold tracking-tight text-[#0F1E3D] font-display whitespace-nowrap shrink-0">
+      <header className="w-full border-b border-[#E2E8E5] bg-white">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+          <div className="text-xl font-extrabold tracking-tight text-[#0B2B26] font-display whitespace-nowrap shrink-0">
             SwaraUPI
           </div>
 
-          <div className="hidden md:flex items-center gap-2 text-sm text-slate-600 whitespace-nowrap">
+          <div className="hidden md:flex items-center gap-2 text-sm text-[#4A5D58] whitespace-nowrap">
             <span>Voice-First UPI Guide</span>
             <span aria-hidden="true">·</span>
             <span>8 Indian Languages</span>
@@ -278,7 +306,7 @@ export function AuthView({ onAuthenticated }: AuthViewProps) {
               id="auth-language-select"
               value={language}
               onChange={(e) => setLanguage(e.target.value as LanguageCode)}
-              className="min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-sm sm:text-base font-semibold text-slate-900 cursor-pointer"
+              className="min-h-[44px] px-3.5 py-2 rounded-xl border border-[#DDE5E1] bg-[#F6F8F7] text-sm sm:text-base font-semibold text-[#0B2B26] cursor-pointer"
             >
               {LANGUAGE_OPTIONS.map((opt) => (
                 <option key={opt.code} value={opt.code}>
@@ -291,32 +319,32 @@ export function AuthView({ onAuthenticated }: AuthViewProps) {
       </header>
 
       {/* Main Split Content */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+      <main className="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
         {/* Left Editorial Panel */}
         <section className="lg:col-span-7 flex flex-col justify-between gap-6">
           <div className="space-y-4">
-            <p className="text-sm font-semibold text-blue-700 tracking-wide">
+            <p className="text-sm font-semibold text-[#0D7A5F] tracking-wide">
               UPI Voice Assistant · Senior Banking Practice
             </p>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0F1E3D] leading-tight text-balance">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0B2B26] leading-tight text-balance">
               {copy.headline}
             </h1>
-            <p className="text-lg text-slate-600 leading-relaxed max-w-2xl">
+            <p className="text-lg text-[#4A5D58] leading-relaxed max-w-2xl">
               {copy.subhead}
             </p>
             <div className="pt-2">
               <button
                 type="button"
                 onClick={() => speakGuidance(copy.introAudio, language, 'slow')}
-                className="inline-flex items-center gap-3 min-h-[48px] px-5 py-3 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 font-semibold text-base hover:bg-blue-100 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-3 min-h-[48px] px-5 py-3 rounded-xl bg-emerald-50 border border-emerald-200 text-[#0B2B26] font-semibold text-base hover:bg-emerald-100 transition-colors cursor-pointer"
               >
-                <Volume2 className="w-5 h-5 text-blue-700 shrink-0" />
+                <Volume2 className="w-5 h-5 text-[#0D7A5F] shrink-0" />
                 <span>{copy.listenIntro}</span>
               </button>
             </div>
           </div>
 
-          <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-[#0F1E3D] min-h-[280px] lg:min-h-[340px] flex-1">
+          <div className="relative overflow-hidden rounded-2xl border border-[#E2E8E5] bg-[#0B2B26] min-h-[280px] lg:min-h-[340px] flex-1">
             {!imgFailed ? (
               <img
                 src={elderVoiceGuidanceImg}
@@ -326,14 +354,14 @@ export function AuthView({ onAuthenticated }: AuthViewProps) {
                 className="w-full h-full object-cover"
               />
             ) : (
-              <div className="w-full h-full bg-gradient-to-br from-[#0F1E3D] to-blue-950 flex flex-col items-center justify-center p-8 text-white text-center">
-                <Mic className="w-12 h-12 text-blue-300 mb-3" />
+              <div className="w-full h-full bg-gradient-to-br from-[#0B2B26] to-[#13463D] flex flex-col items-center justify-center p-8 text-white text-center">
+                <Mic className="w-12 h-12 text-emerald-300 mb-3" />
                 <p className="text-xl font-semibold">Voice-First Digital Payment Guidance</p>
               </div>
             )}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#091226]/90 via-[#091226]/35 to-transparent flex items-end p-6">
+            <div className="absolute inset-0 bg-gradient-to-t from-[#061A17]/90 via-[#061A17]/35 to-transparent flex items-end p-6">
               <div className="text-white space-y-1 max-w-xl">
-                <p className="text-sm font-medium text-blue-200">
+                <p className="text-sm font-medium text-emerald-200">
                   Designed for Confidence &amp; Clarity
                 </p>
                 <p className="text-base sm:text-lg font-semibold leading-snug">
@@ -345,10 +373,10 @@ export function AuthView({ onAuthenticated }: AuthViewProps) {
         </section>
 
         {/* Right Login / Sign Up Card */}
-        <section className="lg:col-span-5 flex flex-col justify-between bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <section className="lg:col-span-5 flex flex-col justify-between bg-white border border-[#E2E8E5] rounded-2xl p-6 sm:p-8 shadow-sm">
           <div className="space-y-6">
             {/* Segmented Switcher */}
-            <div className="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl" role="tablist">
+            <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#F2F6F4] rounded-xl" role="tablist">
               <button
                 type="button"
                 role="tab"
@@ -359,8 +387,8 @@ export function AuthView({ onAuthenticated }: AuthViewProps) {
                 }}
                 className={`min-h-[46px] rounded-lg text-base font-bold transition-colors cursor-pointer whitespace-nowrap ${
                   mode === 'login'
-                    ? 'bg-white text-[#0F1E3D] shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white text-[#0B2B26] shadow-sm'
+                    : 'text-[#4A5D58] hover:text-[#0B2B26]'
                 }`}
               >
                 {copy.signInTab}
@@ -375,8 +403,8 @@ export function AuthView({ onAuthenticated }: AuthViewProps) {
                 }}
                 className={`min-h-[46px] rounded-lg text-base font-bold transition-colors cursor-pointer whitespace-nowrap ${
                   mode === 'signup'
-                    ? 'bg-white text-[#0F1E3D] shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white text-[#0B2B26] shadow-sm'
+                    : 'text-[#4A5D58] hover:text-[#0B2B26]'
                 }`}
               >
                 {copy.signUpTab}
@@ -384,33 +412,46 @@ export function AuthView({ onAuthenticated }: AuthViewProps) {
             </div>
 
             {/* 1-Click Demo Button */}
-            <div className="pb-5 border-b border-slate-200">
+            <div className="pb-5 border-b border-[#E2E8E5]">
               <button
                 type="button"
                 disabled={loading}
                 onClick={handleDemoLogin}
-                className="w-full min-h-[52px] px-5 py-3 rounded-xl bg-[#0F1E3D] hover:bg-[#172B54] text-white font-bold text-base transition-colors flex items-center justify-center gap-3 cursor-pointer disabled:opacity-60"
+                className="w-full min-h-[52px] px-5 py-3 rounded-xl bg-[#0B2B26] hover:bg-[#13463D] text-white font-bold text-base transition-colors flex items-center justify-center gap-3 cursor-pointer disabled:opacity-60"
               >
-                <UserCheck className="w-5 h-5 text-blue-300 shrink-0" />
+                <UserCheck className="w-5 h-5 text-emerald-300 shrink-0" />
                 <span className="truncate">{copy.demoButton}</span>
               </button>
             </div>
 
             {error && (
               <div
+                ref={errorBoxRef}
                 role="alert"
-                className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-900 text-base font-medium"
+                className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-900 text-base font-medium space-y-2"
               >
-                {error}
+                <p>{error}</p>
+                {mode === 'signup' && error.toLowerCase().includes('already exists') && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMode('login');
+                      setError(null);
+                    }}
+                    className="min-h-[40px] px-3.5 py-1.5 rounded-lg bg-white hover:bg-red-100 border border-red-300 text-red-950 font-semibold text-sm cursor-pointer transition-colors"
+                  >
+                    Switch to {copy.signInTab} with this email
+                  </button>
+                )}
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form noValidate onSubmit={handleSubmit} className="space-y-4">
               {mode === 'signup' && (
                 <div>
                   <label
                     htmlFor="auth-fullname"
-                    className="block text-sm font-semibold text-slate-800 mb-1.5"
+                    className="block text-sm font-semibold text-[#0B2B26] mb-1.5"
                   >
                     {copy.fullNameLabel}
                   </label>
@@ -421,7 +462,7 @@ export function AuthView({ onAuthenticated }: AuthViewProps) {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="e.g., Shanthamma Kulkarni"
-                    className="w-full min-h-[50px] px-4 rounded-xl border border-slate-300 bg-white text-base text-slate-900 placeholder:text-slate-400 focus:border-blue-600"
+                    className="w-full min-h-[50px] px-4 rounded-xl border border-[#D4DFDA] bg-white text-base text-[#0B2B26] placeholder:text-[#7A8C87] focus:border-[#0D7A5F]"
                   />
                 </div>
               )}
@@ -429,7 +470,7 @@ export function AuthView({ onAuthenticated }: AuthViewProps) {
               <div>
                 <label
                   htmlFor="auth-email"
-                  className="block text-sm font-semibold text-slate-800 mb-1.5"
+                  className="block text-sm font-semibold text-[#0B2B26] mb-1.5"
                 >
                   {copy.emailLabel}
                 </label>
@@ -439,8 +480,8 @@ export function AuthView({ onAuthenticated }: AuthViewProps) {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="aravind.rao@example.in"
-                  className="w-full min-h-[50px] px-4 rounded-xl border border-slate-300 bg-white text-base text-slate-900 placeholder:text-slate-400 focus:border-blue-600"
+                  placeholder="mahantesh.rao@example.in"
+                  className="w-full min-h-[50px] px-4 rounded-xl border border-[#D4DFDA] bg-white text-base text-[#0B2B26] placeholder:text-[#7A8C87] focus:border-[#0D7A5F]"
                 />
               </div>
 
@@ -448,7 +489,7 @@ export function AuthView({ onAuthenticated }: AuthViewProps) {
                 <div>
                   <label
                     htmlFor="auth-phone"
-                    className="block text-sm font-semibold text-slate-800 mb-1.5"
+                    className="block text-sm font-semibold text-[#0B2B26] mb-1.5"
                   >
                     {copy.phoneLabel}
                   </label>
@@ -460,7 +501,7 @@ export function AuthView({ onAuthenticated }: AuthViewProps) {
                     value={phoneLast4}
                     onChange={(e) => setPhoneLast4(e.target.value.replace(/\D/g, '').slice(0, 4))}
                     placeholder="4821"
-                    className="w-full min-h-[50px] px-4 rounded-xl border border-slate-300 bg-white text-base font-mono tabular-nums text-slate-900 placeholder:text-slate-400 focus:border-blue-600"
+                    className="w-full min-h-[50px] px-4 rounded-xl border border-[#D4DFDA] bg-white text-base font-mono tabular-nums text-[#0B2B26] placeholder:text-[#7A8C87] focus:border-[#0D7A5F]"
                   />
                 </div>
               )}
@@ -468,7 +509,7 @@ export function AuthView({ onAuthenticated }: AuthViewProps) {
               <div>
                 <label
                   htmlFor="auth-password"
-                  className="block text-sm font-semibold text-slate-800 mb-1.5"
+                  className="block text-sm font-semibold text-[#0B2B26] mb-1.5"
                 >
                   {copy.passwordLabel}
                 </label>
@@ -481,13 +522,13 @@ export function AuthView({ onAuthenticated }: AuthViewProps) {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full min-h-[50px] pl-4 pr-14 rounded-xl border border-slate-300 bg-white text-base text-slate-900 placeholder:text-slate-400 focus:border-blue-600"
+                    className="w-full min-h-[50px] pl-4 pr-14 rounded-xl border border-[#D4DFDA] bg-white text-base text-[#0B2B26] placeholder:text-[#7A8C87] focus:border-[#0D7A5F]"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    className="absolute right-1.5 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 cursor-pointer"
+                    className="absolute right-1.5 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-[#4A5D58] hover:bg-[#F2F6F4] cursor-pointer"
                   >
                     {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                   </button>
@@ -497,7 +538,7 @@ export function AuthView({ onAuthenticated }: AuthViewProps) {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full min-h-[54px] px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-base transition-colors flex items-center justify-center gap-3 cursor-pointer disabled:opacity-60"
+                className="w-full min-h-[54px] px-6 py-3.5 rounded-xl bg-[#0D7A5F] hover:bg-[#0A624C] text-white font-bold text-base transition-colors flex items-center justify-center gap-3 cursor-pointer disabled:opacity-60"
               >
                 <span>{loading ? 'Please wait...' : mode === 'login' ? copy.signInSubmit : copy.signUpSubmit}</span>
                 <ArrowRight className="w-5 h-5 shrink-0" />
@@ -505,11 +546,11 @@ export function AuthView({ onAuthenticated }: AuthViewProps) {
             </form>
           </div>
 
-          <div className="mt-6 pt-5 border-t border-slate-200 flex items-start gap-3 text-sm text-slate-600">
-            <ShieldCheck className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
+          <div className="mt-6 pt-5 border-t border-[#E2E8E5] flex items-start gap-3 text-sm text-[#4A5D58]">
+            <ShieldCheck className="w-5 h-5 text-[#0D7A5F] shrink-0 mt-0.5" />
             <div>
-              <p className="font-semibold text-slate-900 flex items-center gap-1.5">
-                <Lock className="w-4 h-4 text-emerald-700 shrink-0" />
+              <p className="font-semibold text-[#0B2B26] flex items-center gap-1.5">
+                <Lock className="w-4 h-4 text-[#0D7A5F] shrink-0" />
                 <span>{copy.privacyTitle}</span>
               </p>
               <p className="mt-1 leading-relaxed">{copy.privacyDesc}</p>

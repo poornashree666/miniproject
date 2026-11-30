@@ -66,7 +66,7 @@ let activeTtsSpeaking = false;
 let lastTtsEndedAt = 0;
 
 export function isTtsBusy(): boolean {
-  return activeTtsSpeaking || Date.now() - lastTtsEndedAt < 350;
+  return activeTtsSpeaking || Date.now() - lastTtsEndedAt < 600;
 }
 
 export function isSpeechRecognitionSupported(): boolean {
@@ -196,7 +196,7 @@ export function startPersistentVoiceListener(params: {
     activeRecognition = recognition;
     recognition.lang = locale;
     recognition.interimResults = true;
-    recognition.maxAlternatives = 3;
+    recognition.maxAlternatives = 5;
     // Keep WebSocket open continuously so there is 0ms cold-start when user speaks
     recognition.continuous = true;
 
@@ -220,24 +220,25 @@ export function startPersistentVoiceListener(params: {
       const lastIdx = event.results.length - 1;
       if (lastIdx <= committedResultIndex) return;
 
-      // Ignore speaker echo while TTS guidance is talking
+      const lastIsFinal = Boolean(event.results[lastIdx]?.isFinal);
+
+      // Ignore speaker echo while TTS guidance is talking without blocking future user speech on an interim slot
       if (isTtsBusy()) {
-        committedResultIndex = lastIdx;
+        if (lastIsFinal) {
+          committedResultIndex = lastIdx;
+        }
         clearCommitTimer();
+        params.onInterim('');
         return;
       }
 
       let combinedPrimary = '';
-      let anyFinal = false;
       const latestAlternatives: string[] = [];
 
       for (let i = committedResultIndex + 1; i < event.results.length; i += 1) {
         const result = event.results[i];
         const primary = result[0]?.transcript ?? '';
         combinedPrimary += (combinedPrimary ? ' ' : '') + primary.trim();
-        if (result.isFinal) {
-          anyFinal = true;
-        }
         if (i === lastIdx) {
           for (let alt = 0; alt < result.length; alt += 1) {
             const altText = result[alt]?.transcript?.trim();
@@ -270,13 +271,9 @@ export function startPersistentVoiceListener(params: {
 
       const decision = params.evaluateCommand(candidates);
 
-      // 0ms instant execution as soon as a complete command is recognized!
-      if (decision.delayMs <= 0) {
-        commitAtIndex(decision.bestText, lastIdx);
-        return;
-      }
-
-      if (anyFinal) {
+      // Wait until the browser finalizes the current speech segment so names (e.g. Mahesh)
+      // and multi-word Kannada sentences are never cut off mid-word
+      if (lastIsFinal) {
         commitAtIndex(decision.bestText, lastIdx);
         return;
       }
@@ -284,9 +281,10 @@ export function startPersistentVoiceListener(params: {
       clearCommitTimer();
       const targetText = decision.bestText;
       const targetIdx = lastIdx;
+      const fallbackWaitMs = Math.max(decision.delayMs, 1800);
       commitTimer = setTimeout(() => {
         commitAtIndex(targetText, targetIdx);
-      }, decision.delayMs);
+      }, fallbackWaitMs);
     };
 
     recognition.onerror = (event) => {

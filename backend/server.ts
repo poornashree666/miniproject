@@ -61,11 +61,21 @@ function requireAuth(req: AuthenticatedRequest, res: Response, next: NextFunctio
   next();
 }
 
-function setSessionCookie(res: Response, token: string): void {
-  res.cookie(SESSION_COOKIE_NAME, token, {
+function cookieOptionsForRequest(req: Request) {
+  const proto = req.headers['x-forwarded-proto'];
+  const isHttps =
+    req.secure || (typeof proto === 'string' && proto.split(',')[0].trim() === 'https');
+  return {
     httpOnly: true,
-    sameSite: 'lax',
+    sameSite: (isHttps ? 'none' : 'lax') as 'none' | 'lax',
+    secure: isHttps,
     path: '/',
+  };
+}
+
+function setSessionCookie(req: Request, res: Response, token: string): void {
+  res.cookie(SESSION_COOKIE_NAME, token, {
+    ...cookieOptionsForRequest(req),
     maxAge: 1000 * 60 * 60 * 24 * 7,
   });
 }
@@ -157,7 +167,7 @@ export function createApiRouter(): Router {
     writeVault(vault);
 
     const token = createSessionToken(newUser.id);
-    setSessionCookie(res, token);
+    setSessionCookie(req, res, token);
     res.status(201).json({ token, user: toPublicProfile(newUser) });
   });
 
@@ -179,18 +189,18 @@ export function createApiRouter(): Router {
     }
 
     const token = createSessionToken(user.id);
-    setSessionCookie(res, token);
+    setSessionCookie(req, res, token);
     res.json({ token, user: toPublicProfile(user) });
   });
 
-  router.post('/auth/demo', (_req: Request, res: Response) => {
+  router.post('/auth/demo', (req: Request, res: Response) => {
     const vault = readVault();
     let demoUser = vault.users.find((u) => u.id === 'user-demo-elder');
     if (!demoUser) {
       const { salt, hash } = hashPassword('Swara@2026');
       demoUser = buildNewUser({
-        fullName: 'Aravind Rao',
-        email: 'aravind.rao@example.in',
+        fullName: 'Mahantesh Rao',
+        email: 'mahantesh.rao@example.in',
         password: 'Swara@2026',
         phoneLast4: '4821',
         language: 'en',
@@ -204,12 +214,12 @@ export function createApiRouter(): Router {
     }
 
     const token = createSessionToken(demoUser.id);
-    setSessionCookie(res, token);
+    setSessionCookie(req, res, token);
     res.json({ token, user: toPublicProfile(demoUser) });
   });
 
-  router.post('/auth/logout', (_req: Request, res: Response) => {
-    res.clearCookie(SESSION_COOKIE_NAME, { path: '/' });
+  router.post('/auth/logout', (req: Request, res: Response) => {
+    res.clearCookie(SESSION_COOKIE_NAME, cookieOptionsForRequest(req));
     res.json({ ok: true });
   });
 
@@ -223,7 +233,7 @@ export function createApiRouter(): Router {
     const vault = readVault();
     const user = vault.users.find((u) => u.id === userId);
     if (!user) {
-      res.clearCookie(SESSION_COOKIE_NAME, { path: '/' });
+      res.clearCookie(SESSION_COOKIE_NAME, cookieOptionsForRequest(req));
       res.json({ authenticated: false, user: null });
       return;
     }

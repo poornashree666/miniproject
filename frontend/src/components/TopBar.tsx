@@ -36,13 +36,13 @@ export function TopBar({ activeView, onNavigate, onSignOut, t }: TopBarProps) {
   return (
     <>
       {/* Strict 3-Zone Top Bar */}
-      <header className="sticky top-0 z-30 w-full bg-white/95 backdrop-blur-md border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
+      <header className="sticky top-0 z-30 w-full bg-white/95 backdrop-blur-md border-b border-[#E2E8E5]">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
           {/* Zone 1: Single-line Brand Wordmark */}
           <button
             type="button"
             onClick={() => onNavigate('guide')}
-            className="text-xl font-bold tracking-tight text-[#0F1E3D] font-display whitespace-nowrap shrink-0 cursor-pointer"
+            className="text-xl font-extrabold tracking-tight text-[#0B2B26] font-display whitespace-nowrap shrink-0 cursor-pointer"
           >
             {t.brandName}
           </button>
@@ -61,8 +61,8 @@ export function TopBar({ activeView, onNavigate, onSignOut, t }: TopBarProps) {
                   onClick={() => onNavigate(item.id)}
                   className={`py-2 text-sm sm:text-base font-semibold whitespace-nowrap shrink-0 border-b-2 transition-colors duration-150 cursor-pointer ${
                     isActive
-                      ? 'text-blue-700 border-blue-700'
-                      : 'text-slate-600 border-transparent hover:text-slate-950 hover:border-slate-300'
+                      ? 'text-[#0D7A5F] border-[#0D7A5F]'
+                      : 'text-[#4A5D58] border-transparent hover:text-[#0B2B26] hover:border-[#C7D4CE]'
                   }`}
                 >
                   {item.label}
@@ -76,9 +76,9 @@ export function TopBar({ activeView, onNavigate, onSignOut, t }: TopBarProps) {
             <button
               type="button"
               onClick={onSignOut}
-              className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-900 font-semibold text-sm whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150"
+              className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl border border-[#DDE5E1] bg-[#F6F8F7] hover:bg-[#EBF1EE] text-[#0B2B26] font-semibold text-sm whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150"
             >
-              <LogOut className="w-4 h-4 text-slate-700 shrink-0" />
+              <LogOut className="w-4 h-4 text-[#0D7A5F] shrink-0" />
               <span>{t.nav.signOut}</span>
             </button>
           </div>
@@ -87,7 +87,7 @@ export function TopBar({ activeView, onNavigate, onSignOut, t }: TopBarProps) {
 
       {/* Mobile Bottom Navigation Bar */}
       <nav
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 grid grid-cols-5 h-16"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E2E8E5] grid grid-cols-5 h-16"
         aria-label="Mobile navigation"
       >
         {mobileTabs.map((tab) => {
@@ -99,7 +99,7 @@ export function TopBar({ activeView, onNavigate, onSignOut, t }: TopBarProps) {
               type="button"
               onClick={() => onNavigate(tab.id)}
               className={`flex flex-col items-center justify-center gap-1 cursor-pointer transition-colors ${
-                isActive ? 'text-blue-700 font-bold' : 'text-slate-600 font-medium'
+                isActive ? 'text-[#0D7A5F] font-bold' : 'text-[#4A5D58] font-medium'
               }`}
             >
               <Icon className="w-5 h-5 shrink-0" />

@@ -233,7 +233,7 @@ export function SendMoneyFlow({
   return (
     <div className="space-y-6">
       {/* Step Progress Bar */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-3 sm:p-4 shadow-sm">
+      <div className="bg-white border border-[#E2E8E5] rounded-2xl p-3 sm:p-4 shadow-sm">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {[
             { num: 1, label: t.sendFlow.step1Title },
@@ -245,10 +245,10 @@ export function SendMoneyFlow({
               key={s.num}
               className={`px-3.5 py-2.5 rounded-xl text-sm sm:text-base font-bold text-center transition-colors ${
                 step === s.num
-                  ? 'bg-[#0F1E3D] text-white'
+                  ? 'bg-[#0B2B26] text-white'
                   : step > s.num
-                  ? 'bg-emerald-50 text-emerald-800'
-                  : 'bg-[#F4F7FA] text-slate-500'
+                  ? 'bg-emerald-50 text-[#0D7A5F] border border-emerald-200/70'
+                  : 'bg-[#F6F8F7] text-[#4A5D58]'
               }`}
             >
               {s.label}
@@ -259,18 +259,18 @@ export function SendMoneyFlow({
 
       {/* Step 1: Choose Recipient */}
       {step === 1 && (
-        <section className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+        <section className="bg-white border border-[#E2E8E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h2 className="text-2xl font-bold text-[#0F1E3D]">{t.sendFlow.step1Title}</h2>
-              <p className="text-base sm:text-lg text-slate-600 mt-1">
+              <h2 className="text-2xl font-bold text-[#0B2B26]">{t.sendFlow.step1Title}</h2>
+              <p className="text-base sm:text-lg text-[#4A5D58] mt-1">
                 {t.sendFlow.selectRecipientPrompt}
               </p>
             </div>
             <button
               type="button"
               onClick={onDone}
-              className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-900 font-semibold text-base cursor-pointer self-start"
+              className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl border border-[#DDE5E1] bg-[#F6F8F7] hover:bg-[#EAF1EE] text-[#0B2B26] font-semibold text-base cursor-pointer self-start transition-colors"
             >
               <ArrowLeft className="w-5 h-5" />
               <span>{t.sendFlow.cancelButton}</span>
@@ -280,15 +280,15 @@ export function SendMoneyFlow({
           {/* Pay Anyone Directly: Any UPI ID, 10-digit mobile number, or name */}
           <form
             onSubmit={handlePayAnyoneSubmit}
-            className="p-5 rounded-2xl bg-[#F4F7FA] border border-slate-200 space-y-3"
+            className="p-5 rounded-2xl bg-[#F6F8F7] border border-[#E2E8E5] space-y-3"
           >
             <div className="flex items-center gap-2.5">
-              <AtSign className="w-5 h-5 text-blue-700 shrink-0" />
+              <AtSign className="w-5 h-5 text-[#0D7A5F] shrink-0" />
               <div>
-                <h3 className="text-lg font-bold text-[#0F1E3D]">
+                <h3 className="text-lg font-bold text-[#0B2B26]">
                   Pay Anyone (UPI ID, Mobile Number, or Name)
                 </h3>
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-[#4A5D58]">
                   Send to anyone right away — no need to add them to Trusted Contacts first.
                 </p>
               </div>
@@ -311,7 +311,7 @@ export function SendMoneyFlow({
                   }}
                   placeholder="UPI ID (priya@okaxis), 10-digit phone, or name"
                   aria-label="Enter any UPI ID, mobile number, or name"
-                  className="w-full min-h-[48px] px-4 rounded-xl border border-slate-300 bg-white text-base text-slate-900"
+                  className="w-full min-h-[48px] px-4 rounded-xl border border-[#D4DFDA] bg-white text-base text-[#0B2B26]"
                 />
               </div>
               <div className="md:col-span-4">
@@ -321,13 +321,13 @@ export function SendMoneyFlow({
                   onChange={(e) => setDirectLabel(e.target.value)}
                   placeholder="Recipient name (optional)"
                   aria-label="Optional recipient name"
-                  className="w-full min-h-[48px] px-4 rounded-xl border border-slate-300 bg-white text-base text-slate-900"
+                  className="w-full min-h-[48px] px-4 rounded-xl border border-[#D4DFDA] bg-white text-base text-[#0B2B26]"
                 />
               </div>
               <div className="md:col-span-3">
                 <button
                   type="submit"
-                  className="w-full min-h-[48px] px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-base inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                  className="w-full min-h-[48px] px-5 py-2.5 rounded-xl bg-[#0D7A5F] hover:bg-[#0A624C] text-white font-bold text-base inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
                 >
                   <span>Pay Directly</span>
                   <ArrowRight className="w-4 h-4 shrink-0" />
@@ -338,16 +338,16 @@ export function SendMoneyFlow({
 
           <div className="space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <h3 className="text-lg font-bold text-[#0F1E3D]">Or Pick a Trusted Contact</h3>
+              <h3 className="text-lg font-bold text-[#0B2B26]">Or Pick a Trusted Contact</h3>
               <div className="relative w-full sm:max-w-md">
-                <Search className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
+                <Search className="w-5 h-5 text-[#7A8C87] absolute left-4 top-1/2 -translate-y-1/2" />
                 <input
                   type="search"
                   value={contactSearch}
                   onChange={(e) => setContactSearch(e.target.value)}
                   placeholder="Search contacts or type any UPI / name..."
                   aria-label="Search trusted contacts"
-                  className="w-full min-h-[48px] pl-11 pr-4 rounded-xl border border-slate-200 bg-[#F4F7FA] focus:bg-white text-base text-slate-900"
+                  className="w-full min-h-[48px] pl-11 pr-4 rounded-xl border border-[#E2E8E5] bg-[#F6F8F7] focus:bg-white text-base text-[#0B2B26]"
                 />
               </div>
             </div>
@@ -360,44 +360,44 @@ export function SendMoneyFlow({
                   <button
                     type="button"
                     onClick={() => handleSelectContact(quickDirect)}
-                    className="w-full text-left p-4 rounded-2xl border-2 border-blue-600 bg-blue-50/70 hover:bg-blue-50 flex items-center justify-between gap-4 cursor-pointer transition-colors"
+                    className="w-full text-left p-4 rounded-2xl border-2 border-[#0D7A5F] bg-emerald-50/60 hover:bg-emerald-50 flex items-center justify-between gap-4 cursor-pointer transition-colors"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-12 h-12 rounded-full bg-blue-600 text-white font-bold text-lg flex items-center justify-center shrink-0">
+                      <div className="w-12 h-12 rounded-full bg-[#0D7A5F] text-white font-bold text-lg flex items-center justify-center shrink-0">
                         {quickDirect.name.slice(0, 2).toUpperCase()}
                       </div>
                       <div className="min-w-0">
-                        <p className="text-base sm:text-lg font-bold text-[#0F1E3D] truncate">
+                        <p className="text-base sm:text-lg font-bold text-[#0B2B26] truncate">
                           Pay {quickDirect.name} directly
                         </p>
-                        <p className="text-sm text-blue-900 font-mono truncate">
+                        <p className="text-sm text-[#0D7A5F] font-mono truncate">
                           {quickDirect.upiId} · {quickDirect.relation}
                         </p>
                       </div>
                     </div>
-                    <ArrowRight className="w-5 h-5 text-blue-700 shrink-0" />
+                    <ArrowRight className="w-5 h-5 text-[#0D7A5F] shrink-0" />
                   </button>
                 );
               })()
             )}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
             {filteredContacts.map((contact) => (
               <button
                 key={contact.id}
                 type="button"
                 onClick={() => handleSelectContact(contact)}
-                className="text-left p-5 rounded-2xl border border-slate-200 bg-white hover:bg-blue-50/50 hover:border-blue-600 transition-colors flex items-center gap-4 min-h-[92px] cursor-pointer"
+                className="text-left p-5 rounded-2xl border border-[#E2E8E5] bg-white hover:bg-[#F2F6F4] hover:border-[#0D7A5F] transition-colors flex items-center gap-4 min-h-[92px] cursor-pointer"
               >
-                <div className="w-13 h-13 rounded-full bg-blue-100 text-blue-900 font-bold text-lg flex items-center justify-center shrink-0">
+                <div className="w-13 h-13 rounded-full bg-emerald-100 text-emerald-950 font-bold text-lg flex items-center justify-center shrink-0">
                   {contact.name.slice(0, 2).toUpperCase()}
                 </div>
                 <div className="min-w-0">
-                  <p className="text-base sm:text-lg font-bold text-slate-900 truncate">
+                  <p className="text-base sm:text-lg font-bold text-[#0B2B26] truncate">
                     {contact.name}
                   </p>
-                  <p className="text-sm text-slate-600 truncate">
+                  <p className="text-sm text-[#4A5D58] truncate">
                     {contact.relation} · <span className="font-mono tabular-nums">{contact.upiId}</span>
                   </p>
                 </div>
@@ -410,14 +410,14 @@ export function SendMoneyFlow({
                 setContactError(null);
                 setShowQuickAdd((prev) => !prev);
               }}
-              className="text-left p-5 rounded-2xl border border-dashed border-blue-400 bg-blue-50/40 hover:bg-blue-50 transition-colors flex items-center gap-4 min-h-[92px] cursor-pointer"
+              className="text-left p-5 rounded-2xl border border-dashed border-[#0D7A5F]/50 bg-emerald-50/40 hover:bg-emerald-50/80 transition-colors flex items-center gap-4 min-h-[92px] cursor-pointer"
             >
-              <div className="w-13 h-13 rounded-full bg-blue-600 text-white flex items-center justify-center shrink-0">
+              <div className="w-13 h-13 rounded-full bg-[#0D7A5F] text-white flex items-center justify-center shrink-0">
                 <UserPlus className="w-6 h-6" />
               </div>
               <div className="min-w-0">
-                <p className="text-base sm:text-lg font-bold text-[#0F1E3D]">Save New Contact</p>
-                <p className="text-sm text-blue-800">Add family member for 1-tap reuse</p>
+                <p className="text-base sm:text-lg font-bold text-[#0B2B26]">Save New Contact</p>
+                <p className="text-sm text-[#0D7A5F]">Add family member for 1-tap reuse</p>
               </div>
             </button>
           </div>
@@ -453,16 +453,16 @@ export function SendMoneyFlow({
                   setSavingContact(false);
                 }
               }}
-              className="p-6 rounded-2xl bg-[#F4F7FA] border border-slate-200 space-y-4"
+              className="p-6 rounded-2xl bg-[#F6F8F7] border border-[#E2E8E5] space-y-4"
             >
               <div className="flex items-center justify-between gap-4">
-                <h3 className="text-xl font-bold text-[#0F1E3D]">
+                <h3 className="text-xl font-bold text-[#0B2B26]">
                   Add New Trusted Person
                 </h3>
                 <button
                   type="button"
                   onClick={() => setShowQuickAdd(false)}
-                  className="text-sm font-bold text-slate-600 hover:text-slate-950 cursor-pointer"
+                  className="text-sm font-bold text-[#4A5D58] hover:text-[#0B2B26] cursor-pointer"
                 >
                   Close
                 </button>
@@ -476,7 +476,7 @@ export function SendMoneyFlow({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="quick-name" className="block text-sm font-semibold text-slate-900 mb-1.5">
+                  <label htmlFor="quick-name" className="block text-sm font-semibold text-[#0B2B26] mb-1.5">
                     Full Name
                   </label>
                   <input
@@ -486,11 +486,11 @@ export function SendMoneyFlow({
                     value={newName}
                     onChange={(e) => setNewName(e.target.value)}
                     placeholder="e.g., Suresh Uncle"
-                    className="w-full min-h-[48px] px-4 rounded-xl border border-slate-300 bg-white text-base text-slate-900"
+                    className="w-full min-h-[48px] px-4 rounded-xl border border-[#D4DFDA] bg-white text-base text-[#0B2B26]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="quick-relation" className="block text-sm font-semibold text-slate-900 mb-1.5">
+                  <label htmlFor="quick-relation" className="block text-sm font-semibold text-[#0B2B26] mb-1.5">
                     Relationship / Role
                   </label>
                   <input
@@ -499,11 +499,11 @@ export function SendMoneyFlow({
                     value={newRelation}
                     onChange={(e) => setNewRelation(e.target.value)}
                     placeholder="e.g., Brother, Doctor"
-                    className="w-full min-h-[48px] px-4 rounded-xl border border-slate-300 bg-white text-base text-slate-900"
+                    className="w-full min-h-[48px] px-4 rounded-xl border border-[#D4DFDA] bg-white text-base text-[#0B2B26]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="quick-upi" className="block text-sm font-semibold text-slate-900 mb-1.5">
+                  <label htmlFor="quick-upi" className="block text-sm font-semibold text-[#0B2B26] mb-1.5">
                     UPI ID
                   </label>
                   <input
@@ -513,11 +513,11 @@ export function SendMoneyFlow({
                     value={newUpiId}
                     onChange={(e) => setNewUpiId(e.target.value)}
                     placeholder="suresh@oksbi"
-                    className="w-full min-h-[48px] px-4 rounded-xl border border-slate-300 bg-white font-mono text-base text-slate-900"
+                    className="w-full min-h-[48px] px-4 rounded-xl border border-[#D4DFDA] bg-white font-mono text-base text-[#0B2B26]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="quick-phone" className="block text-sm font-semibold text-slate-900 mb-1.5">
+                  <label htmlFor="quick-phone" className="block text-sm font-semibold text-[#0B2B26] mb-1.5">
                     Last 4 Digits of Phone
                   </label>
                   <input
@@ -528,7 +528,7 @@ export function SendMoneyFlow({
                     value={newPhone4}
                     onChange={(e) => setNewPhone4(e.target.value.replace(/\D/g, '').slice(0, 4))}
                     placeholder="9845"
-                    className="w-full min-h-[48px] px-4 rounded-xl border border-slate-300 bg-white font-mono text-base text-slate-900"
+                    className="w-full min-h-[48px] px-4 rounded-xl border border-[#D4DFDA] bg-white font-mono text-base text-[#0B2B26]"
                   />
                 </div>
               </div>
@@ -537,14 +537,14 @@ export function SendMoneyFlow({
                 <button
                   type="submit"
                   disabled={savingContact}
-                  className="min-h-[48px] px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-base cursor-pointer disabled:opacity-60"
+                  className="min-h-[48px] px-6 py-2.5 rounded-xl bg-[#0D7A5F] hover:bg-[#0A624C] text-white font-bold text-base cursor-pointer disabled:opacity-60 transition-colors"
                 >
                   {savingContact ? 'Saving...' : 'Save & Pay This Person'}
                 </button>
                 <button
                   type="button"
                   onClick={() => setShowQuickAdd(false)}
-                  className="min-h-[48px] px-5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-900 font-semibold text-base cursor-pointer"
+                  className="min-h-[48px] px-5 py-2.5 rounded-xl bg-white border border-[#D4DFDA] hover:bg-[#F2F6F4] text-[#0B2B26] font-semibold text-base cursor-pointer transition-colors"
                 >
                   Cancel
                 </button>
@@ -552,9 +552,9 @@ export function SendMoneyFlow({
             </form>
           )}
 
-          <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-sm sm:text-base text-slate-600">
+          <div className="pt-4 border-t border-[#EDF1EE] flex flex-wrap items-center justify-between gap-3 text-sm sm:text-base text-[#4A5D58]">
             <div className="flex items-center gap-2.5">
-              <UserPlus className="w-5 h-5 text-blue-700 shrink-0" />
+              <UserPlus className="w-5 h-5 text-[#0D7A5F] shrink-0" />
               <span>
                 Tip: Save family members or doctors anytime in Trusted Contacts.
               </span>
@@ -562,7 +562,7 @@ export function SendMoneyFlow({
             <button
               type="button"
               onClick={onOpenContacts}
-              className="min-h-[44px] px-4 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-900 font-bold text-sm sm:text-base cursor-pointer shrink-0"
+              className="min-h-[44px] px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[#0B2B26] font-bold text-sm sm:text-base cursor-pointer shrink-0 transition-colors"
             >
               Open Trusted Contacts
             </button>
@@ -570,20 +570,20 @@ export function SendMoneyFlow({
         </section>
       )}
 
-      {/* Step 2: GPay / PhonePe Style Amount Entry */}
+      {/* Step 2: Amount Entry */}
       {step === 2 && selectedContact && (
-        <section className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-sm space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+        <section className="bg-white border border-[#E2E8E5] rounded-2xl p-6 sm:p-10 shadow-sm space-y-8">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#EDF1EE] pb-5">
             <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-full bg-[#0F1E3D] text-white font-bold text-xl flex items-center justify-center shrink-0">
+              <div className="w-14 h-14 rounded-full bg-[#0B2B26] text-white font-bold text-xl flex items-center justify-center shrink-0">
                 {selectedContact.name.slice(0, 2).toUpperCase()}
               </div>
               <div>
-                <p className="text-sm font-medium text-slate-500">Paying to verified UPI</p>
-                <h2 className="text-xl sm:text-2xl font-bold text-[#0F1E3D]">
+                <p className="text-sm font-medium text-[#4A5D58]">Paying to verified UPI</p>
+                <h2 className="text-xl sm:text-2xl font-bold text-[#0B2B26]">
                   {selectedContact.name} · {selectedContact.relation}
                 </h2>
-                <p className="text-sm sm:text-base text-slate-600 font-mono">
+                <p className="text-sm sm:text-base text-[#4A5D58] font-mono">
                   {selectedContact.upiId}
                 </p>
               </div>
@@ -595,7 +595,7 @@ export function SendMoneyFlow({
                 onContactSelected?.(null);
                 setStep(1);
               }}
-              className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-900 font-semibold text-sm sm:text-base cursor-pointer self-start"
+              className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl border border-[#DDE5E1] hover:bg-[#F2F6F4] text-[#0B2B26] font-semibold text-sm sm:text-base cursor-pointer self-start transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Change Person</span>
@@ -604,12 +604,12 @@ export function SendMoneyFlow({
 
           {/* Centered Big Amount Field */}
           <div className="max-w-lg mx-auto text-center space-y-5">
-            <label htmlFor="amount-input" className="block text-lg font-bold text-slate-800">
+            <label htmlFor="amount-input" className="block text-lg font-bold text-[#0B2B26]">
               {t.sendFlow.enterAmountPrompt}
             </label>
 
             <div className="relative flex items-center justify-center">
-              <span className="text-4xl sm:text-5xl font-bold text-slate-500 mr-2">₹</span>
+              <span className="text-4xl sm:text-5xl font-bold text-[#7A8C87] mr-2">₹</span>
               <input
                 id="amount-input"
                 type="number"
@@ -622,7 +622,7 @@ export function SendMoneyFlow({
                   setAmountInput(e.target.value);
                 }}
                 placeholder="0"
-                className="w-56 sm:w-72 min-h-[76px] px-4 text-center rounded-2xl border-2 border-slate-200 focus:border-blue-600 bg-[#F4F7FA] focus:bg-white text-4xl sm:text-5xl font-bold font-mono tabular-nums text-[#0F1E3D]"
+                className="w-56 sm:w-72 min-h-[76px] px-4 text-center rounded-2xl border-2 border-[#DDE5E1] focus:border-[#0D7A5F] bg-[#F6F8F7] focus:bg-white text-4xl sm:text-5xl font-bold font-mono tabular-nums text-[#0B2B26]"
               />
             </div>
 
@@ -638,8 +638,8 @@ export function SendMoneyFlow({
                   }}
                   className={`min-h-[46px] px-4 py-2 rounded-xl border font-bold font-mono tabular-nums text-base cursor-pointer transition-colors ${
                     Number(amountInput) === amt
-                      ? 'bg-blue-600 border-blue-600 text-white'
-                      : 'bg-[#F4F7FA] hover:bg-slate-200 border-slate-200 text-slate-900'
+                      ? 'bg-[#0D7A5F] border-[#0D7A5F] text-white'
+                      : 'bg-[#F6F8F7] hover:bg-[#EAF1EE] border-[#E2E8E5] text-[#0B2B26]'
                   }`}
                 >
                   ₹{amt.toLocaleString('en-IN')}
@@ -648,7 +648,7 @@ export function SendMoneyFlow({
             </div>
 
             <div className="pt-2 text-left">
-              <label htmlFor="note-input" className="block text-sm font-semibold text-slate-700 mb-1.5">
+              <label htmlFor="note-input" className="block text-sm font-semibold text-[#4A5D58] mb-1.5">
                 Add a note (optional)
               </label>
               <input
@@ -657,7 +657,7 @@ export function SendMoneyFlow({
                 maxLength={80}
                 value={noteInput}
                 onChange={(e) => setNoteInput(e.target.value)}
-                className="w-full min-h-[48px] px-4 rounded-xl border border-slate-200 bg-[#F4F7FA] focus:bg-white text-base text-slate-900"
+                className="w-full min-h-[48px] px-4 rounded-xl border border-[#E2E8E5] bg-[#F6F8F7] focus:bg-white text-base text-[#0B2B26]"
               />
             </div>
 
@@ -678,14 +678,14 @@ export function SendMoneyFlow({
                 type="button"
                 onClick={handleProceedToConfirm}
                 disabled={!parsedAmount || parsedAmount <= 0 || isInsufficient}
-                className="flex-1 min-h-[54px] px-8 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-lg cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex-1 min-h-[54px] px-8 py-3.5 rounded-xl bg-[#0D7A5F] hover:bg-[#0A624C] text-white font-bold text-lg cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               >
                 {t.sendFlow.nextButton}
               </button>
               <button
                 type="button"
                 onClick={onDone}
-                className="min-h-[54px] px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-900 font-semibold text-lg cursor-pointer"
+                className="min-h-[54px] px-6 py-3.5 rounded-xl bg-white hover:bg-[#F2F6F4] border border-[#D4DFDA] text-[#0B2B26] font-semibold text-lg cursor-pointer transition-colors"
               >
                 {t.sendFlow.cancelButton}
               </button>
@@ -694,15 +694,15 @@ export function SendMoneyFlow({
         </section>
       )}
 
-      {/* Step 3: PhonePe / GPay Review & Double Confirmation Sheet */}
+      {/* Step 3: Review & Double Confirmation Sheet */}
       {step === 3 && selectedContact && (
-        <section className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+        <section className="bg-white border border-[#E2E8E5] rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#0F1E3D]">
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#0B2B26]">
                 {t.sendFlow.step3Title}
               </h2>
-              <p className="text-base sm:text-lg text-slate-600 mt-1">
+              <p className="text-base sm:text-lg text-[#4A5D58] mt-1">
                 {t.sendFlow.confirmPrompt}
               </p>
             </div>
@@ -711,21 +711,21 @@ export function SendMoneyFlow({
               onClick={() =>
                 onSpeak(t.guidance.confirmPayment(parsedAmount, selectedContact.name))
               }
-              className="inline-flex items-center gap-2 min-h-[46px] px-4 py-2.5 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 font-bold text-base cursor-pointer self-start"
+              className="inline-flex items-center gap-2 min-h-[46px] px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[#0B2B26] font-bold text-base cursor-pointer self-start transition-colors"
             >
-              <Volume2 className="w-5 h-5" />
+              <Volume2 className="w-5 h-5 text-[#0D7A5F]" />
               <span>{t.sendFlow.readAloud}</span>
             </button>
           </div>
 
           {/* Payment Summary Table */}
-          <div className="rounded-2xl bg-[#F4F7FA] p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="rounded-2xl bg-[#F6F8F7] border border-[#E2E8E5] p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
             <div>
-              <p className="text-sm font-medium text-slate-500">Paying To</p>
-              <p className="text-xl sm:text-2xl font-bold text-[#0F1E3D] mt-1">
+              <p className="text-sm font-medium text-[#4A5D58]">Paying To</p>
+              <p className="text-xl sm:text-2xl font-bold text-[#0B2B26] mt-1">
                 {selectedContact.name}
               </p>
-              <p className="text-sm sm:text-base text-slate-600 mt-0.5 font-mono">
+              <p className="text-sm sm:text-base text-[#4A5D58] mt-0.5 font-mono">
                 {selectedContact.upiId}
               </p>
               {selectedContact.id.startsWith('direct-') ? (
@@ -734,7 +734,7 @@ export function SendMoneyFlow({
                   <span>One-Time Recipient · Verify UPI ID carefully</span>
                 </p>
               ) : (
-                <p className="text-xs sm:text-sm font-semibold text-emerald-700 mt-1 flex items-center gap-1.5">
+                <p className="text-xs sm:text-sm font-semibold text-[#0D7A5F] mt-1 flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 shrink-0" />
                   <span>
                     {selectedContact.isBiller ? 'Verified Utility Biller' : 'Saved Trusted Contact'}
@@ -744,20 +744,20 @@ export function SendMoneyFlow({
             </div>
 
             <div>
-              <p className="text-sm font-medium text-slate-500">Transfer Amount</p>
-              <p className="text-3xl sm:text-4xl font-bold font-mono tabular-nums text-blue-700 mt-1">
+              <p className="text-sm font-medium text-[#4A5D58]">Transfer Amount</p>
+              <p className="text-3xl sm:text-4xl font-bold font-mono tabular-nums text-[#0D7A5F] mt-1">
                 ₹{parsedAmount.toLocaleString('en-IN')}
               </p>
-              <p className="text-sm sm:text-base text-slate-700 mt-0.5">{noteInput}</p>
+              <p className="text-sm sm:text-base text-[#4A5D58] mt-0.5">{noteInput}</p>
             </div>
 
             <div>
-              <p className="text-sm font-medium text-slate-500">Debiting From</p>
-              <p className="text-lg font-bold text-slate-900 mt-1 flex items-center gap-2">
-                <Building2 className="w-4 h-4 text-slate-600 shrink-0" />
+              <p className="text-sm font-medium text-[#4A5D58]">Debiting From</p>
+              <p className="text-lg font-bold text-[#0B2B26] mt-1 flex items-center gap-2">
+                <Building2 className="w-4 h-4 text-[#4A5D58] shrink-0" />
                 <span>{user.bankName}</span>
               </p>
-              <p className="text-sm text-slate-600 mt-0.5 font-mono tabular-nums">
+              <p className="text-sm text-[#4A5D58] mt-0.5 font-mono tabular-nums">
                 {user.maskedAccount} · After: ₹{(user.balance - parsedAmount).toLocaleString('en-IN')}
               </p>
             </div>
@@ -772,8 +772,8 @@ export function SendMoneyFlow({
             </div>
           )}
 
-          <div className="p-4 rounded-xl bg-slate-100 text-slate-800 flex items-start gap-3">
-            <ShieldAlert className="w-5 h-5 text-blue-700 shrink-0 mt-0.5" />
+          <div className="p-4 rounded-xl bg-[#F2F6F4] border border-[#E2E8E5] text-[#0B2B26] flex items-start gap-3">
+            <ShieldAlert className="w-5 h-5 text-[#0D7A5F] shrink-0 mt-0.5" />
             <p className="text-sm sm:text-base font-medium">{t.sendFlow.safetyPinReminder}</p>
           </div>
 
@@ -788,7 +788,7 @@ export function SendMoneyFlow({
               type="button"
               disabled={submitting}
               onClick={handleConfirmPayment}
-              className="flex-1 min-h-[58px] px-6 py-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-lg flex items-center justify-center gap-3 cursor-pointer disabled:opacity-60"
+              className="flex-1 min-h-[58px] px-6 py-4 rounded-xl bg-[#0D7A5F] hover:bg-[#0A624C] text-white font-bold text-lg flex items-center justify-center gap-3 cursor-pointer disabled:opacity-60 transition-colors"
             >
               <ShieldCheck className="w-6 h-6 shrink-0" />
               <span>{submitting ? 'Processing Payment...' : t.sendFlow.confirmButton}</span>
@@ -798,7 +798,7 @@ export function SendMoneyFlow({
               type="button"
               disabled={submitting}
               onClick={() => setStep(2)}
-              className="min-h-[58px] px-6 py-4 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-900 font-bold text-lg cursor-pointer"
+              className="min-h-[58px] px-6 py-4 rounded-xl bg-white hover:bg-[#F2F6F4] border border-[#D4DFDA] text-[#0B2B26] font-bold text-lg cursor-pointer transition-colors"
             >
               {t.sendFlow.backButton}
             </button>
@@ -811,7 +811,7 @@ export function SendMoneyFlow({
                 onSpeak(t.guidance.cancelled);
                 onDone();
               }}
-              className="min-h-[58px] px-6 py-4 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-red-900 font-bold text-lg flex items-center justify-center gap-2 cursor-pointer"
+              className="min-h-[58px] px-6 py-4 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-red-900 font-bold text-lg flex items-center justify-center gap-2 cursor-pointer transition-colors"
             >
               <XCircle className="w-5 h-5 shrink-0" />
               <span>{t.sendFlow.cancelButton}</span>
@@ -820,9 +820,9 @@ export function SendMoneyFlow({
         </section>
       )}
 
-      {/* Step 4: Authentic Verified Payment Receipt (PhonePe / GPay Green Verified Banner) */}
+      {/* Step 4: Verified Payment Receipt */}
       {step === 4 && receipt && (
-        <section className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+        <section className="bg-white border border-[#E2E8E5] rounded-2xl overflow-hidden shadow-sm">
           <div className="bg-emerald-700 text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <div className="w-14 h-14 rounded-full bg-white/15 text-white flex items-center justify-center shrink-0">
@@ -849,24 +849,24 @@ export function SendMoneyFlow({
                   )
                 )
               }
-              className="inline-flex items-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl bg-white text-emerald-900 font-bold text-base hover:bg-emerald-50 cursor-pointer self-start"
+              className="inline-flex items-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl bg-white text-[#0B2B26] font-bold text-base hover:bg-emerald-50 cursor-pointer self-start transition-colors"
             >
-              <Volume2 className="w-5 h-5" />
+              <Volume2 className="w-5 h-5 text-[#0D7A5F]" />
               <span>{t.sendFlow.readAloud}</span>
             </button>
           </div>
 
           <div className="p-6 sm:p-8 space-y-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-base">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 text-base">
               <div>
-                <p className="text-sm font-medium text-slate-500">Paid To</p>
-                <p className="font-bold text-[#0F1E3D] mt-1">{receipt.recipientName}</p>
-                <p className="text-sm text-slate-600 font-mono">{receipt.recipientUpiId}</p>
+                <p className="text-sm font-medium text-[#4A5D58]">Paid To</p>
+                <p className="font-bold text-[#0B2B26] mt-1">{receipt.recipientName}</p>
+                <p className="text-sm text-[#4A5D58] font-mono">{receipt.recipientUpiId}</p>
               </div>
               <div>
-                <p className="text-sm font-medium text-slate-500">UPI Reference ID</p>
+                <p className="text-sm font-medium text-[#4A5D58]">UPI Reference ID</p>
                 <div className="flex items-center gap-2 mt-1">
-                  <p className="font-bold font-mono tabular-nums text-slate-900">
+                  <p className="font-bold font-mono tabular-nums text-[#0B2B26]">
                     {receipt.referenceId}
                   </p>
                   <button
@@ -881,12 +881,12 @@ export function SendMoneyFlow({
                       }
                     }}
                     aria-label="Copy UPI Reference ID"
-                    className="inline-flex items-center gap-1 min-h-[36px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-1 min-h-[36px] px-2.5 py-1 rounded-lg bg-[#F2F6F4] hover:bg-[#E4ECE8] text-[#0B2B26] text-xs font-semibold cursor-pointer transition-colors"
                   >
                     {copiedRef ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-emerald-700" />
-                        <span className="text-emerald-700">Copied</span>
+                        <Check className="w-3.5 h-3.5 text-[#0D7A5F]" />
+                        <span className="text-[#0D7A5F]">Copied</span>
                       </>
                     ) : (
                       <>
@@ -898,8 +898,8 @@ export function SendMoneyFlow({
                 </div>
               </div>
               <div>
-                <p className="text-sm font-medium text-slate-500">Date &amp; Time</p>
-                <p className="font-bold text-slate-900 mt-1 tabular-nums">
+                <p className="text-sm font-medium text-[#4A5D58]">Date &amp; Time</p>
+                <p className="font-bold text-[#0B2B26] mt-1 tabular-nums">
                   {new Date(receipt.createdAt).toLocaleString('en-IN', {
                     day: 'numeric',
                     month: 'short',
@@ -909,14 +909,14 @@ export function SendMoneyFlow({
                 </p>
               </div>
               <div>
-                <p className="text-sm font-medium text-slate-500">Updated Balance</p>
-                <p className="font-bold font-mono tabular-nums text-emerald-700 mt-1">
+                <p className="text-sm font-medium text-[#4A5D58]">Updated Balance</p>
+                <p className="font-bold font-mono tabular-nums text-[#0D7A5F] mt-1">
                   ₹{user.balance.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-3 pt-4 border-t border-slate-100">
+            <div className="flex flex-wrap gap-3 pt-4 border-t border-[#EDF1EE]">
               <button
                 type="button"
                 onClick={() => {
@@ -928,7 +928,7 @@ export function SendMoneyFlow({
                   setSavedAfterPay(false);
                   setStep(1);
                 }}
-                className="min-h-[52px] px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-base cursor-pointer"
+                className="min-h-[52px] px-6 py-3 rounded-xl bg-[#0D7A5F] hover:bg-[#0A624C] text-white font-bold text-base cursor-pointer transition-colors"
               >
                 {t.sendFlow.sendAnother}
               </button>
@@ -954,15 +954,15 @@ export function SendMoneyFlow({
                         // Ignore duplicate/validation error
                       }
                     }}
-                    className="min-h-[52px] px-5 py-3 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-900 font-bold text-base inline-flex items-center gap-2 cursor-pointer"
+                    className="min-h-[52px] px-5 py-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[#0B2B26] font-bold text-base inline-flex items-center gap-2 cursor-pointer transition-colors"
                   >
-                    <UserPlus className="w-5 h-5 shrink-0" />
+                    <UserPlus className="w-5 h-5 text-[#0D7A5F] shrink-0" />
                     <span>Save to Trusted Contacts</span>
                   </button>
                 )}
 
               {savedAfterPay && (
-                <span className="inline-flex items-center gap-2 min-h-[52px] px-4 py-3 text-emerald-700 font-bold text-base">
+                <span className="inline-flex items-center gap-2 min-h-[52px] px-4 py-3 text-[#0D7A5F] font-bold text-base">
                   <Check className="w-5 h-5 shrink-0" />
                   <span>Saved to Contacts</span>
                 </span>
@@ -971,7 +971,7 @@ export function SendMoneyFlow({
               <button
                 type="button"
                 onClick={onDone}
-                className="min-h-[52px] px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-base cursor-pointer"
+                className="min-h-[52px] px-6 py-3 rounded-xl bg-[#F2F6F4] hover:bg-[#E4ECE8] text-[#0B2B26] font-bold text-base cursor-pointer transition-colors"
               >
                 {t.sendFlow.goHome}
               </button>

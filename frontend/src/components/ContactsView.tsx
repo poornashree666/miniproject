@@ -63,22 +63,22 @@ export function ContactsView({
       <button
         type="button"
         onClick={onBack}
-        className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-900 font-semibold text-base cursor-pointer"
+        className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl bg-white border border-[#DDE5E1] hover:bg-[#F2F6F4] text-[#0B2B26] font-semibold text-base cursor-pointer"
       >
         <ArrowLeft className="w-5 h-5" />
         <span>{t.sendFlow.goHome}</span>
       </button>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
         {/* Add Contact Form */}
-        <section className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-5">
+        <section className="xl:col-span-5 bg-white border border-[#E2E8E5] rounded-2xl p-6 shadow-sm space-y-5">
           <div className="flex items-center gap-3">
-            <UserPlus className="w-6 h-6 text-blue-700" />
-            <h2 className="text-xl sm:text-2xl font-bold text-[#0F1E3D]">
+            <UserPlus className="w-6 h-6 text-[#0D7A5F]" />
+            <h2 className="text-xl sm:text-2xl font-bold text-[#0B2B26]">
               Add Trusted Contact
             </h2>
           </div>
-          <p className="text-sm sm:text-base text-slate-600">
+          <p className="text-sm sm:text-base text-[#4A5D58]">
             Save family members, doctors, or local shops so voice commands recognize them immediately.
           </p>
 
@@ -90,7 +90,7 @@ export function ContactsView({
 
           <form onSubmit={handleAdd} className="space-y-4">
             <div>
-              <label htmlFor="c-name" className="block text-sm font-semibold text-slate-900 mb-1.5">
+              <label htmlFor="c-name" className="block text-sm font-semibold text-[#0B2B26] mb-1.5">
                 Full Name
               </label>
               <input
@@ -100,12 +100,12 @@ export function ContactsView({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g., Suresh Uncle"
-                className="w-full min-h-[48px] px-4 rounded-xl border border-slate-300 text-base text-slate-900"
+                className="w-full min-h-[48px] px-4 rounded-xl border border-[#D4DFDA] text-base text-[#0B2B26] focus:border-[#0D7A5F]"
               />
             </div>
 
             <div>
-              <label htmlFor="c-relation" className="block text-sm font-semibold text-slate-900 mb-1.5">
+              <label htmlFor="c-relation" className="block text-sm font-semibold text-[#0B2B26] mb-1.5">
                 Relationship / Role
               </label>
               <input
@@ -114,12 +114,12 @@ export function ContactsView({
                 value={relation}
                 onChange={(e) => setRelation(e.target.value)}
                 placeholder="e.g., Brother, Pharmacy, Helper"
-                className="w-full min-h-[48px] px-4 rounded-xl border border-slate-300 text-base text-slate-900"
+                className="w-full min-h-[48px] px-4 rounded-xl border border-[#D4DFDA] text-base text-[#0B2B26] focus:border-[#0D7A5F]"
               />
             </div>
 
             <div>
-              <label htmlFor="c-upi" className="block text-sm font-semibold text-slate-900 mb-1.5">
+              <label htmlFor="c-upi" className="block text-sm font-semibold text-[#0B2B26] mb-1.5">
                 UPI ID
               </label>
               <input
@@ -129,12 +129,12 @@ export function ContactsView({
                 value={upiId}
                 onChange={(e) => setUpiId(e.target.value)}
                 placeholder="suresh@oksbi"
-                className="w-full min-h-[48px] px-4 rounded-xl border border-slate-300 font-mono text-base text-slate-900"
+                className="w-full min-h-[48px] px-4 rounded-xl border border-[#D4DFDA] font-mono text-base text-[#0B2B26] focus:border-[#0D7A5F]"
               />
             </div>
 
             <div>
-              <label htmlFor="c-phone" className="block text-sm font-semibold text-slate-900 mb-1.5">
+              <label htmlFor="c-phone" className="block text-sm font-semibold text-[#0B2B26] mb-1.5">
                 Last 4 Digits of Phone (for verification)
               </label>
               <input
@@ -145,14 +145,14 @@ export function ContactsView({
                 value={phoneLast4}
                 onChange={(e) => setPhoneLast4(e.target.value.replace(/\D/g, '').slice(0, 4))}
                 placeholder="9845"
-                className="w-full min-h-[48px] px-4 rounded-xl border border-slate-300 font-mono tabular-nums text-base text-slate-900"
+                className="w-full min-h-[48px] px-4 rounded-xl border border-[#D4DFDA] font-mono tabular-nums text-base text-[#0B2B26] focus:border-[#0D7A5F]"
               />
             </div>
 
             <button
               type="submit"
               disabled={saving}
-              className="w-full min-h-[52px] px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-base cursor-pointer disabled:opacity-60"
+              className="w-full min-h-[52px] px-5 py-3 rounded-xl bg-[#0D7A5F] hover:bg-[#0A624C] text-white font-bold text-base cursor-pointer disabled:opacity-60"
             >
               {saving ? 'Saving...' : 'Save Trusted Contact'}
             </button>
@@ -160,26 +160,26 @@ export function ContactsView({
         </section>
 
         {/* Saved Contacts List */}
-        <section className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
-          <h2 className="text-xl sm:text-2xl font-bold text-[#0F1E3D]">
+        <section className="xl:col-span-7 bg-white border border-[#E2E8E5] rounded-2xl p-6 shadow-sm space-y-4">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#0B2B26]">
             {t.actions.trustedContacts} ({user.contacts.length})
           </h2>
 
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-[#EDF1EE]">
             {user.contacts.map((contact) => (
               <div
                 key={contact.id}
                 className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
               >
                 <div className="flex items-center gap-4 min-w-0">
-                  <div className="w-12 h-12 rounded-full bg-blue-100 text-blue-900 font-bold text-lg flex items-center justify-center shrink-0">
+                  <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-900 font-bold text-lg flex items-center justify-center shrink-0">
                     {contact.name.slice(0, 2).toUpperCase()}
                   </div>
                   <div className="min-w-0">
-                    <p className="text-base sm:text-lg font-bold text-slate-900 truncate">
+                    <p className="text-base sm:text-lg font-bold text-[#0B2B26] truncate">
                       {contact.name}
                     </p>
-                    <p className="text-sm sm:text-base text-slate-600 truncate">
+                    <p className="text-sm sm:text-base text-[#4A5D58] truncate">
                       {contact.relation} · <span className="font-mono">{contact.upiId}</span>
                     </p>
                   </div>
@@ -189,7 +189,7 @@ export function ContactsView({
                   <button
                     type="button"
                     onClick={() => onSendToContact(contact)}
-                    className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm cursor-pointer"
+                    className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl bg-[#0D7A5F] hover:bg-[#0A624C] text-white font-semibold text-sm cursor-pointer"
                   >
                     <Send className="w-4 h-4" />
                     <span>Pay</span>
@@ -198,7 +198,7 @@ export function ContactsView({
                     type="button"
                     onClick={() => handleDelete(contact.id)}
                     aria-label={`Remove ${contact.name}`}
-                    className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl border border-slate-200 hover:bg-red-50 hover:border-red-300 text-slate-700 hover:text-red-800 cursor-pointer"
+                    className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl border border-[#DDE5E1] hover:bg-red-50 hover:border-red-300 text-[#4A5D58] hover:text-red-800 cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>

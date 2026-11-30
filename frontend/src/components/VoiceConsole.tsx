@@ -32,6 +32,7 @@ interface VoiceConsoleProps {
 }
 
 type MicPhase = 'idle' | 'starting' | 'ready' | 'hearing';
+type SpeechInputChoice = 'auto' | LanguageCode;
 
 export function VoiceConsole({
   language,
@@ -47,7 +48,10 @@ export function VoiceConsole({
 }: VoiceConsoleProps) {
   const [micPhase, setMicPhase] = useState<MicPhase>('idle');
   const [handsFreeMode, setHandsFreeMode] = useState(true);
+  const [speechInputLang, setSpeechInputLang] = useState<SpeechInputChoice>('auto');
+  const [autoEnglishFallback, setAutoEnglishFallback] = useState(false);
   const [interimText, setInterimText] = useState('');
+  const [lastHeardText, setLastHeardText] = useState('');
   const [manualInput, setManualInput] = useState('');
   const [micError, setMicError] = useState<string | null>(null);
   const [localeNotice, setLocaleNotice] = useState<string | null>(null);
@@ -56,9 +60,27 @@ export function VoiceConsole({
   const handsFreeRef = useRef(true);
   const contactsRef = useRef(contacts);
   const autoStartedRef = useRef(false);
+  const speechInputLangRef = useRef<SpeechInputChoice>('auto');
+  const consecutiveUnclearRef = useRef(0);
+
+  const effectiveSpeechLang: LanguageCode =
+    speechInputLang !== 'auto'
+      ? speechInputLang
+      : autoEnglishFallback
+      ? 'en'
+      : language;
+
+  const effectiveLangRef = useRef<LanguageCode>(effectiveSpeechLang);
 
   handsFreeRef.current = handsFreeMode;
   contactsRef.current = contacts;
+  speechInputLangRef.current = speechInputLang;
+  effectiveLangRef.current = effectiveSpeechLang;
+
+  const activeAppLangOption =
+    LANGUAGE_OPTIONS.find((opt) => opt.code === language) ?? LANGUAGE_OPTIONS[0];
+  const activeSpeechLangOption =
+    LANGUAGE_OPTIONS.find((opt) => opt.code === effectiveSpeechLang) ?? LANGUAGE_OPTIONS[0];
 
   const micSupported = isSpeechRecognitionSupported();
   const isListening = micPhase !== 'idle';
@@ -67,29 +89,43 @@ export function VoiceConsole({
     delayMs: number;
     bestText: string;
   } {
+    let bestScore = -1;
+    let bestText = alternatives[0] || '';
+
     for (const candidate of alternatives) {
       const parsed = parseVoiceCommand(candidate, contactsRef.current);
+      let score = 0;
+
       if (
-        parsed.intent === 'CHECK_BALANCE' ||
-        parsed.intent === 'VIEW_HISTORY' ||
-        parsed.intent === 'OPEN_CONTACTS' ||
-        parsed.intent === 'OPEN_SETTINGS' ||
         parsed.intent === 'CONFIRM' ||
         parsed.intent === 'CANCEL' ||
         parsed.intent === 'REPEAT' ||
-        parsed.intent === 'HELP'
+        parsed.intent === 'HELP' ||
+        parsed.intent === 'CHECK_BALANCE' ||
+        parsed.intent === 'VIEW_HISTORY' ||
+        parsed.intent === 'OPEN_CONTACTS' ||
+        parsed.intent === 'OPEN_SETTINGS'
       ) {
-        return { delayMs: 0, bestText: candidate };
+        score = 80;
+      } else if (parsed.intent === 'PAY_BILL') {
+        score = parsed.matchedContact || parsed.billCategory ? 85 : 50;
+      } else if (parsed.intent === 'SEND_MONEY') {
+        if (parsed.matchedContact && parsed.amount) score = 95;
+        else if (parsed.matchedContact) score = 75;
+        else if (parsed.spokenRecipientHint && parsed.amount) score = 70;
+        else if (parsed.amount || parsed.spokenRecipientHint) score = 45;
+        else score = 20;
+      } else {
+        score = 0;
       }
-      if (parsed.intent === 'SEND_MONEY' && parsed.matchedContact && parsed.amount) {
-        return { delayMs: 300, bestText: candidate };
-      }
-      if (parsed.intent === 'PAY_BILL' && (parsed.matchedContact || parsed.billCategory)) {
-        return { delayMs: 300, bestText: candidate };
+
+      if (score > bestScore) {
+        bestScore = score;
+        bestText = candidate;
       }
     }
 
-    return { delayMs: 500, bestText: alternatives[0] || '' };
+    return { delayMs: 1800, bestText };
   }
 
   function startHotListener(targetLang: LanguageCode) {
@@ -120,6 +156,26 @@ export function VoiceConsole({
       evaluateCommand: evaluateAlternatives,
       onCommandCommitted: (finalText) => {
         setInterimText('');
+        setLastHeardText(finalText);
+        const parsed = parseVoiceCommand(finalText, contactsRef.current);
+        if (parsed.intent === 'UNCLEAR' || parsed.needsClarification) {
+          if (speechInputLangRef.current === 'auto' && language !== 'en') {
+            consecutiveUnclearRef.current = 0;
+            if (effectiveLangRef.current !== 'en') {
+              setAutoEnglishFallback(true);
+              setLocaleNotice(
+                `Switched microphone to All-India Mixed / English (en-IN). Screen and voice guidance stay in ${activeAppLangOption.nativeLabel}.`
+              );
+            } else {
+              setAutoEnglishFallback(false);
+              setLocaleNotice(
+                `Switched microphone back to ${activeAppLangOption.nativeLabel}.`
+              );
+            }
+          }
+        } else {
+          consecutiveUnclearRef.current = 0;
+        }
         onSubmitCommand(finalText);
         if (handsFreeRef.current) {
           setMicPhase('ready');
@@ -139,16 +195,21 @@ export function VoiceConsole({
   useEffect(() => {
     if (micConsentGranted && micSupported && !autoStartedRef.current) {
       autoStartedRef.current = true;
-      startHotListener(language);
+      startHotListener(effectiveSpeechLang);
     }
   }, [micConsentGranted, micSupported]);
 
   useEffect(() => {
+    setAutoEnglishFallback(false);
+    consecutiveUnclearRef.current = 0;
     setLocaleNotice(null);
-    if (isListening) {
-      startHotListener(language);
-    }
   }, [language]);
+
+  useEffect(() => {
+    if (isListening) {
+      startHotListener(effectiveSpeechLang);
+    }
+  }, [effectiveSpeechLang]);
 
   useEffect(() => {
     return () => {
@@ -167,11 +228,11 @@ export function VoiceConsole({
     stopSpeaking();
 
     if (!micConsentGranted) {
-      onRequestConsent(() => startHotListener(language));
+      onRequestConsent(() => startHotListener(effectiveSpeechLang));
       return;
     }
 
-    startHotListener(language);
+    startHotListener(effectiveSpeechLang);
   }
 
   function handleManualSubmit(e: React.FormEvent) {
@@ -186,234 +247,329 @@ export function VoiceConsole({
     micPhase === 'starting'
       ? 'Connecting microphone...'
       : micPhase === 'ready'
-      ? 'Microphone live — speak anytime'
+      ? `Mic live (${activeSpeechLangOption.nativeLabel}) — speak anytime`
       : micPhase === 'hearing'
-      ? t.voiceConsole.listeningNow
+      ? effectiveSpeechLang === language
+        ? t.voiceConsole.listeningNow
+        : `Listening in ${activeSpeechLangOption.englishName}...`
       : t.voiceConsole.subtitle;
 
   return (
     <section
       aria-label="Voice Guidance Console"
-      className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5"
+      className="bg-white border border-[#E2E8E5] rounded-2xl overflow-hidden shadow-sm"
     >
-      {/* Top Row: Guidance Readout + Prominent UPI Voice Trigger */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div className="flex-1 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
-                <Mic className="w-5 h-5" />
-              </div>
-              <h2 className="text-lg sm:text-xl font-bold text-[#0F1E3D]">
-                {t.voiceConsole.title}
-              </h2>
+      {/* Top Acoustic Microphone Studio Header */}
+      <div className="bg-[#0B2B26] text-white p-5 sm:p-6 space-y-4">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-white/10 text-emerald-300 flex items-center justify-center shrink-0">
+              <Mic className="w-5 h-5" />
             </div>
-
-            <div className="flex items-center gap-2">
-              <label htmlFor="voice-lang-select" className="text-sm font-medium text-slate-600">
-                Language:
-              </label>
-              <select
-                id="voice-lang-select"
-                value={language}
-                onChange={(e) => onLanguageChange(e.target.value as LanguageCode)}
-                className="min-h-[42px] px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-sm sm:text-base font-semibold text-slate-900 cursor-pointer"
-              >
-                {LANGUAGE_OPTIONS.map((opt) => (
-                  <option key={opt.code} value={opt.code}>
-                    {opt.nativeLabel} ({opt.englishName})
-                  </option>
-                ))}
-              </select>
-            </div>
+            <h2 className="text-lg font-bold text-white truncate">
+              {t.voiceConsole.title}
+            </h2>
           </div>
 
-          {/* Spoken Guidance Message */}
-          <div
-            role="status"
-            aria-live="polite"
-            className={`py-3 px-4 rounded-xl ${
-              isUnclearState
-                ? 'bg-amber-50 text-amber-950'
-                : 'bg-[#F4F7FA] text-slate-900'
-            }`}
-          >
-            <p className="text-base sm:text-lg font-medium leading-relaxed">
-              {guidanceText}
-            </p>
-            {interimText && (
-              <p className="mt-1.5 text-base font-bold text-blue-700">
-                Heard: “{interimText}”
-              </p>
-            )}
-          </div>
-
-          {/* Voice Playback & Mode Controls */}
-          <div className="flex flex-wrap items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => onSpeakGuidance(guidanceText)}
-              className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-semibold text-sm sm:text-base cursor-pointer transition-colors whitespace-nowrap"
-            >
-              <Volume2 className="w-4 h-4 text-blue-700 shrink-0" />
-              <span>{t.voiceConsole.replayVoice}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => stopSpeaking()}
-              className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-semibold text-sm sm:text-base cursor-pointer transition-colors whitespace-nowrap"
-            >
-              <VolumeX className="w-4 h-4 text-slate-600 shrink-0" />
-              <span>{t.voiceConsole.stopVoice}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setHandsFreeMode((prev) => !prev)}
-              aria-pressed={handsFreeMode}
-              className={`inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl border font-semibold text-sm cursor-pointer transition-colors whitespace-nowrap ${
-                handsFreeMode
-                  ? 'bg-blue-50 border-blue-200 text-blue-800'
-                  : 'bg-white border-slate-200 text-slate-700'
-              }`}
-            >
-              <span>
-                {handsFreeMode ? 'Hands-Free Listen: On' : 'Single Tap Mode'}
-              </span>
-            </button>
-          </div>
-        </div>
-
-        {/* Big Fintech Voice Action Trigger */}
-        <div className="flex flex-col items-center gap-2.5 lg:w-64 shrink-0">
           <button
             type="button"
-            disabled={!micSupported}
-            onClick={handleMicToggle}
-            className={`w-full min-h-[108px] px-6 py-4 rounded-2xl font-bold text-base sm:text-lg transition-colors flex flex-col items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
-              isListening
-                ? 'bg-red-600 hover:bg-red-700 text-white shadow-sm'
-                : 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm'
+            onClick={() => setHandsFreeMode((prev) => !prev)}
+            aria-pressed={handsFreeMode}
+            className={`min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap shrink-0 border ${
+              handsFreeMode
+                ? 'bg-[#0D7A5F] border-emerald-400/40 text-white'
+                : 'bg-white/10 border-white/20 text-emerald-100 hover:bg-white/15'
             }`}
           >
-            {isListening ? (
-              <>
-                <Square className="w-7 h-7 fill-current" />
-                <span>{t.voiceConsole.tapToStop}</span>
-              </>
-            ) : micSupported ? (
-              <>
-                <Mic className="w-8 h-8" />
-                <span>{t.voiceConsole.startSpeaking}</span>
-              </>
-            ) : (
-              <>
-                <MicOff className="w-7 h-7" />
-                <span>{t.voiceConsole.startSpeaking}</span>
-              </>
-            )}
+            {handsFreeMode ? 'Hands-Free: On' : 'Single Tap'}
           </button>
+        </div>
 
-          {isListening && (
-            <div
-              className="w-full flex items-center justify-center gap-1.5 h-2"
-              aria-hidden="true"
-            >
-              {[0, 1, 2, 3, 4].map((idx) => (
-                <span
-                  key={idx}
-                  className={`flex-1 h-1.5 rounded-full transition-colors duration-100 ${
-                    micPhase === 'hearing'
-                      ? 'bg-blue-600'
-                      : micPhase === 'ready' && idx % 2 === 0
-                      ? 'bg-blue-400'
-                      : 'bg-slate-200'
-                  }`}
-                />
-              ))}
+        {/* Big High-Contrast Voice Action Trigger */}
+        <button
+          type="button"
+          disabled={!micSupported}
+          onClick={handleMicToggle}
+          className={`w-full min-h-[100px] px-5 py-4 rounded-xl font-bold text-base sm:text-lg transition-colors flex flex-col items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+            isListening
+              ? 'bg-red-600 hover:bg-red-700 text-white'
+              : 'bg-[#0D7A5F] hover:bg-[#0F8C6D] text-white'
+          }`}
+        >
+          {isListening ? (
+            <>
+              <Square className="w-7 h-7 fill-current" />
+              <span>{t.voiceConsole.tapToStop}</span>
+            </>
+          ) : micSupported ? (
+            <>
+              <Mic className="w-8 h-8" />
+              <span>{t.voiceConsole.startSpeaking}</span>
+            </>
+          ) : (
+            <>
+              <MicOff className="w-7 h-7" />
+              <span>{t.voiceConsole.startSpeaking}</span>
+            </>
+          )}
+        </button>
+
+        {isListening && (
+          <div
+            className="w-full flex items-center justify-center gap-1.5 h-2"
+            aria-hidden="true"
+          >
+            {[0, 1, 2, 3, 4].map((idx) => (
+              <span
+                key={idx}
+                className={`flex-1 h-1.5 rounded-full transition-colors duration-100 ${
+                  micPhase === 'hearing'
+                    ? 'bg-emerald-300'
+                    : micPhase === 'ready' && idx % 2 === 0
+                    ? 'bg-emerald-400/70'
+                    : 'bg-white/20'
+                }`}
+              />
+            ))}
+          </div>
+        )}
+
+        <p
+          className={`text-xs sm:text-sm font-medium text-center ${
+            micPhase === 'ready' || micPhase === 'hearing'
+              ? 'text-emerald-200'
+              : 'text-emerald-100/80'
+          }`}
+        >
+          {micStatusLabel}
+        </p>
+      </div>
+
+      {/* Console Body */}
+      <div className="p-5 sm:p-6 space-y-5">
+        {/* Spoken Guidance Readout */}
+        <div
+          role="status"
+          aria-live="polite"
+          className={`p-4 rounded-xl space-y-2 border ${
+            isUnclearState
+              ? 'bg-amber-50 border-amber-200 text-amber-950'
+              : 'bg-[#F6F8F7] border-[#E2E8E5] text-[#0B2B26]'
+          }`}
+        >
+          <p className="text-base font-medium leading-relaxed">
+            {guidanceText}
+          </p>
+
+          {isUnclearState && effectiveSpeechLang !== 'en' && (
+            <div className="pt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  setSpeechInputLang('en');
+                  setAutoEnglishFallback(false);
+                  consecutiveUnclearRef.current = 0;
+                  setLocaleNotice(
+                    `Microphone switched to English (en-IN). Screen and voice guidance remain in ${activeAppLangOption.nativeLabel}.`
+                  );
+                }}
+                className="min-h-[40px] px-3.5 py-1.5 rounded-lg bg-white hover:bg-amber-100 border border-amber-300 text-amber-950 font-semibold text-sm cursor-pointer transition-colors"
+              >
+                Speaking English? Listen in English (en-IN)
+              </button>
             </div>
           )}
 
-          <p
-            className={`text-xs sm:text-sm font-semibold text-center ${
-              micPhase === 'ready' || micPhase === 'hearing'
-                ? 'text-blue-700'
-                : 'text-slate-600'
-            }`}
-          >
-            {micStatusLabel}
-          </p>
+          {interimText ? (
+            <p className="text-sm font-bold text-[#0D7A5F]">
+              Listening: “{interimText}”
+            </p>
+          ) : (
+            lastHeardText && (
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-sm text-[#4A5D58]">
+                <span className="truncate">
+                  Heard: <strong className="text-[#0B2B26]">“{lastHeardText}”</strong>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setManualInput(lastHeardText)}
+                  className="px-2.5 py-1 rounded-lg bg-white hover:bg-[#EBF1EE] border border-[#DDE5E1] text-[#0B2B26] font-semibold text-xs cursor-pointer transition-colors shrink-0"
+                >
+                  Edit text
+                </button>
+              </div>
+            )
+          )}
         </div>
-      </div>
 
-      {/* Notices */}
-      {!micSupported && (
-        <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-sm sm:text-base font-medium">
-          {t.voiceConsole.micUnsupported}
+        {/* Voice Audio Playback & Quick Mic Language Toggle */}
+        <div className="grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            onClick={() => onSpeakGuidance(guidanceText)}
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-3 py-2 rounded-xl bg-[#F6F8F7] hover:bg-[#EBF1EE] border border-[#DDE5E1] text-[#0B2B26] font-semibold text-sm cursor-pointer transition-colors whitespace-nowrap"
+          >
+            <Volume2 className="w-4 h-4 text-[#0D7A5F] shrink-0" />
+            <span className="truncate">{t.voiceConsole.replayVoice}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => stopSpeaking()}
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-3 py-2 rounded-xl bg-white hover:bg-[#F6F8F7] border border-[#DDE5E1] text-[#4A5D58] font-semibold text-sm cursor-pointer transition-colors whitespace-nowrap"
+          >
+            <VolumeX className="w-4 h-4 text-[#4A5D58] shrink-0" />
+            <span className="truncate">{t.voiceConsole.stopVoice}</span>
+          </button>
         </div>
-      )}
-      {localeNotice && (
-        <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-sm sm:text-base font-medium">
-          {localeNotice}
-        </div>
-      )}
-      {micError && (
-        <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-900 text-sm sm:text-base font-medium flex items-center justify-between gap-3">
-          <span>{micError}</span>
+
+        {language !== 'en' && (
           <button
             type="button"
             onClick={() => {
-              setMicError(null);
-              handleMicToggle();
+              const next = effectiveSpeechLang === 'en' ? 'auto' : 'en';
+              setSpeechInputLang(next);
+              setAutoEnglishFallback(false);
+              consecutiveUnclearRef.current = 0;
+              setLocaleNotice(null);
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-red-200 text-red-900 font-semibold text-sm cursor-pointer shrink-0"
+            className={`w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-xl border font-semibold text-sm cursor-pointer transition-colors ${
+              effectiveSpeechLang === 'en'
+                ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                : 'bg-white border-[#DDE5E1] text-[#0B2B26] hover:bg-[#F6F8F7]'
+            }`}
           >
-            <RotateCcw className="w-4 h-4" />
-            <span>Retry</span>
+            <span className="truncate">
+              {effectiveSpeechLang === 'en'
+                ? `Mic: English (Tap for ${activeAppLangOption.nativeLabel})`
+                : `Mic: ${activeAppLangOption.nativeLabel} (Tap for English)`}
+            </span>
           </button>
-        </div>
-      )}
+        )}
 
-      {/* Quick Spoken Prompts + Text Input */}
-      <div className="pt-4 border-t border-slate-100 space-y-3.5">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-sm font-medium text-slate-600 mr-1">
-            {t.voiceConsole.trySayingLabel}
-          </span>
-          {t.voiceConsole.sampleCommands.map((sample) => (
-            <button
-              key={sample.label}
-              type="button"
-              onClick={() => onSubmitCommand(sample.command)}
-              className="min-h-[42px] px-3.5 py-2 rounded-xl bg-[#F4F7FA] hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-slate-900 font-semibold text-sm transition-colors cursor-pointer whitespace-nowrap"
+        {/* Language & Input Recognition Selectors */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 pt-1 border-t border-[#EDF1EE]">
+          <div>
+            <label
+              htmlFor="voice-lang-select"
+              className="block text-xs font-semibold text-[#4A5D58] mb-1"
             >
-              “{sample.label}”
-            </button>
-          ))}
+              App &amp; Guidance Language
+            </label>
+            <select
+              id="voice-lang-select"
+              value={language}
+              onChange={(e) => onLanguageChange(e.target.value as LanguageCode)}
+              className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#DDE5E1] bg-[#F6F8F7] text-sm font-semibold text-[#0B2B26] cursor-pointer"
+            >
+              {LANGUAGE_OPTIONS.map((opt) => (
+                <option key={opt.code} value={opt.code}>
+                  {opt.nativeLabel} ({opt.englishName})
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label
+              htmlFor="voice-input-lang"
+              className="block text-xs font-semibold text-[#4A5D58] mb-1"
+            >
+              Speaking In
+            </label>
+            <select
+              id="voice-input-lang"
+              value={speechInputLang}
+              onChange={(e) => {
+                const nextChoice = e.target.value as SpeechInputChoice;
+                setSpeechInputLang(nextChoice);
+                setAutoEnglishFallback(false);
+                consecutiveUnclearRef.current = 0;
+                setLocaleNotice(null);
+              }}
+              className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#DDE5E1] bg-[#F6F8F7] text-sm font-semibold text-[#0B2B26] cursor-pointer"
+            >
+              <option value="auto">
+                Auto ({activeAppLangOption.nativeLabel} + English)
+              </option>
+              <option value="en">All-India Mixed / English (en-IN)</option>
+              {LANGUAGE_OPTIONS.filter((opt) => opt.code !== 'en').map((opt) => (
+                <option key={opt.code} value={opt.code}>
+                  {opt.nativeLabel} ({opt.englishName})
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
 
-        <form onSubmit={handleManualSubmit} className="flex flex-col sm:flex-row gap-3">
-          <input
-            type="text"
-            value={manualInput}
-            onChange={(e) => setManualInput(e.target.value)}
-            placeholder={t.voiceConsole.typeCommandPlaceholder}
-            aria-label={t.voiceConsole.typeCommandPlaceholder}
-            className="flex-1 min-h-[48px] px-4 rounded-xl border border-slate-200 bg-[#F4F7FA] focus:bg-white text-base text-slate-900 placeholder:text-slate-400 focus:border-blue-600"
-          />
-          <button
-            type="submit"
-            className="min-h-[48px] px-6 py-2.5 rounded-xl bg-[#0F1E3D] hover:bg-[#172B54] text-white font-bold text-base whitespace-nowrap shrink-0 cursor-pointer transition-colors"
-          >
-            {t.voiceConsole.runCommand}
-          </button>
-        </form>
+        {/* Notices */}
+        {!micSupported && (
+          <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-sm font-medium">
+            {t.voiceConsole.micUnsupported}
+          </div>
+        )}
+        {localeNotice && (
+          <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-sm font-medium">
+            {localeNotice}
+          </div>
+        )}
+        {micError && (
+          <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-900 text-sm font-medium flex items-center justify-between gap-2">
+            <span>{micError}</span>
+            <button
+              type="button"
+              onClick={() => {
+                setMicError(null);
+                handleMicToggle();
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-red-200 text-red-900 font-semibold text-xs cursor-pointer shrink-0"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>Retry</span>
+            </button>
+          </div>
+        )}
 
-        <p className="flex items-center gap-2 text-xs sm:text-sm text-slate-500">
-          <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />
-          <span>{t.voiceConsole.privacyNote}</span>
-        </p>
+        {/* Quick Prompts + Manual Input */}
+        <div className="pt-3 border-t border-[#EDF1EE] space-y-3">
+          <p className="text-xs font-semibold text-[#4A5D58]">
+            {t.voiceConsole.trySayingLabel}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {t.voiceConsole.sampleCommands.map((sample) => (
+              <button
+                key={sample.label}
+                type="button"
+                onClick={() => onSubmitCommand(sample.command)}
+                className="min-h-[38px] px-3 py-1.5 rounded-lg bg-[#F6F8F7] hover:bg-emerald-50 border border-[#DDE5E1] hover:border-[#0D7A5F] text-[#0B2B26] font-semibold text-xs transition-colors cursor-pointer whitespace-nowrap"
+              >
+                “{sample.label}”
+              </button>
+            ))}
+          </div>
+
+          <form onSubmit={handleManualSubmit} className="flex gap-2 pt-1">
+            <input
+              type="text"
+              value={manualInput}
+              onChange={(e) => setManualInput(e.target.value)}
+              placeholder={t.voiceConsole.typeCommandPlaceholder}
+              aria-label={t.voiceConsole.typeCommandPlaceholder}
+              className="flex-1 min-w-0 min-h-[46px] px-3.5 rounded-xl border border-[#DDE5E1] bg-[#F6F8F7] focus:bg-white text-sm text-[#0B2B26] placeholder:text-[#7A8C87] focus:border-[#0D7A5F]"
+            />
+            <button
+              type="submit"
+              className="min-h-[46px] px-4 py-2 rounded-xl bg-[#0B2B26] hover:bg-[#123D36] text-white font-bold text-sm whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+            >
+              {t.voiceConsole.runCommand}
+            </button>
+          </form>
+
+          <p className="flex items-start gap-2 text-xs text-[#4A5D58] leading-snug">
+            <ShieldCheck className="w-4 h-4 text-[#0D7A5F] shrink-0 mt-0.5" />
+            <span>{t.voiceConsole.privacyNote}</span>
+          </p>
+        </div>
       </div>
     </section>
   );

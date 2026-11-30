@@ -56,17 +56,17 @@ export function BalanceView({
       <button
         type="button"
         onClick={onBack}
-        className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-900 font-semibold text-base cursor-pointer"
+        className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl bg-white border border-[#DDE5E1] hover:bg-[#F2F6F4] text-[#0B2B26] font-semibold text-base cursor-pointer"
       >
         <ArrowLeft className="w-5 h-5" />
         <span>{t.sendFlow.goHome}</span>
       </button>
 
-      <section className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+      <section className="bg-white border border-[#E2E8E5] rounded-2xl overflow-hidden shadow-sm">
         {/* Verified Bank Balance Header */}
-        <div className="bg-[#0F1E3D] text-white p-6 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div className="bg-gradient-to-br from-[#0B2B26] via-[#0F3831] to-[#13463D] text-white p-6 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2.5 text-sm text-blue-200 font-medium">
+            <div className="flex flex-wrap items-center gap-2.5 text-sm text-emerald-200 font-medium">
               <Building2 className="w-4 h-4 shrink-0" />
               <span>{user.bankName}</span>
               <span aria-hidden="true">·</span>
@@ -82,11 +82,11 @@ export function BalanceView({
                 {copiedUpi ? (
                   <Check className="w-3.5 h-3.5 text-emerald-300" />
                 ) : (
-                  <Copy className="w-3.5 h-3.5 text-blue-200" />
+                  <Copy className="w-3.5 h-3.5 text-emerald-200" />
                 )}
               </button>
             </div>
-            <p className="text-base font-medium text-blue-100">{t.balanceLabel}</p>
+            <p className="text-base font-medium text-emerald-100">{t.balanceLabel}</p>
             <p className="text-4xl sm:text-5xl font-bold font-mono tabular-nums tracking-tight text-white">
               ₹{user.balance.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
             </p>
@@ -95,7 +95,7 @@ export function BalanceView({
           <button
             type="button"
             onClick={() => onSpeak(t.guidance.balanceAnnounce(user.balance))}
-            className="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-base cursor-pointer transition-colors self-start sm:self-center shrink-0"
+            className="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-6 py-3 rounded-xl bg-[#0D7A5F] hover:bg-[#109372] text-white font-bold text-base cursor-pointer transition-colors self-start sm:self-center shrink-0"
           >
             <Volume2 className="w-5 h-5 shrink-0" />
             <span>{t.hearBalance}</span>
@@ -103,20 +103,20 @@ export function BalanceView({
         </div>
 
         <div className="p-6 sm:p-8 space-y-6">
-          <p className="text-base text-slate-600">{t.prototypeAccountNote}</p>
+          <p className="text-base text-[#4A5D58]">{t.prototypeAccountNote}</p>
 
           {notice && (
             <div
               role="status"
-              className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-base font-semibold"
+              className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-base font-semibold"
             >
               {notice}
             </div>
           )}
 
-          <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-start gap-3 text-base text-slate-700 max-w-xl">
-              <ShieldCheck className="w-5 h-5 text-emerald-700 shrink-0 mt-1" />
+          <div className="pt-4 border-t border-[#EDF1EE] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-start gap-3 text-base text-[#4A5D58] max-w-xl">
+              <ShieldCheck className="w-5 h-5 text-[#0D7A5F] shrink-0 mt-1" />
               <span>
                 Practicing here is completely safe. Add demo funds anytime to keep practicing voice transfers.
               </span>
@@ -126,9 +126,9 @@ export function BalanceView({
               type="button"
               disabled={adding}
               onClick={handleAddDemoFunds}
-              className="inline-flex items-center justify-center gap-2 min-h-[50px] px-5 py-3 rounded-xl bg-[#F4F7FA] hover:bg-slate-200 border border-slate-200 text-slate-900 font-bold text-base cursor-pointer shrink-0 disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 min-h-[50px] px-5 py-3 rounded-xl bg-[#F6F8F7] hover:bg-[#EBF1EE] border border-[#DDE5E1] text-[#0B2B26] font-bold text-base cursor-pointer shrink-0 disabled:opacity-60"
             >
-              <PlusCircle className="w-5 h-5 text-blue-700" />
+              <PlusCircle className="w-5 h-5 text-[#0D7A5F]" />
               <span>{adding ? 'Adding...' : 'Add ₹5,000 Demo Funds'}</span>
             </button>
           </div>

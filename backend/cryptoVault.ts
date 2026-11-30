@@ -282,7 +282,7 @@ function buildSeedTransactions(): PrototypeTransaction[] {
       referenceId: 'SWARA-502319',
       type: 'added',
       recipientName: 'Demo Prototype Wallet',
-      recipientUpiId: 'aravind.rao@swara',
+      recipientUpiId: 'mahantesh.rao@swara',
       amount: 5000,
       note: 'Prototype practice balance added',
       status: 'Completed',
@@ -295,8 +295,8 @@ function createDemoUser(): StoredUserRecord {
   const { salt, hash } = hashPassword('Swara@2026');
   return {
     id: 'user-demo-elder',
-    fullName: 'Aravind Rao',
-    email: 'aravind.rao@example.in',
+    fullName: 'Mahantesh Rao',
+    email: 'mahantesh.rao@example.in',
     passwordSalt: salt,
     passwordHash: hash,
     phoneLast4: '4821',
@@ -366,7 +366,30 @@ export function readVault(): VaultPayload {
   }
   try {
     const raw = fs.readFileSync(VAULT_FILE, 'utf8');
-    return decryptVault(raw);
+    const payload = decryptVault(raw);
+    let migrated = false;
+    for (const user of payload.users) {
+      if (user.id === 'user-demo-elder') {
+        if (user.fullName === 'Aravind Rao') {
+          user.fullName = 'Mahantesh Rao';
+          migrated = true;
+        }
+        if (user.email === 'aravind.rao@example.in') {
+          user.email = 'mahantesh.rao@example.in';
+          migrated = true;
+        }
+        for (const tx of user.transactions) {
+          if (tx.recipientUpiId === 'aravind.rao@swara') {
+            tx.recipientUpiId = 'mahantesh.rao@swara';
+            migrated = true;
+          }
+        }
+      }
+    }
+    if (migrated) {
+      fs.writeFileSync(VAULT_FILE, encryptVault(payload), 'utf8');
+    }
+    return payload;
   } catch {
     const reset: VaultPayload = {
       version: 1,
